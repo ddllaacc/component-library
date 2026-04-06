@@ -1,63 +1,630 @@
 import { useState, useEffect } from "react";
-import { tokens, icons } from "./tokens.js";
-import { Image } from "./primitives.jsx";
+import { tokens, icons } from "./tokens.jsx";
 // Import primitives as needed
 // import { Button, Chip, ... } from "./primitives.jsx";
 
 // ============================================
-// FEEDBACK DOMAIN MOLECULES
-// Composed components for feedback flows
+// SHARED MOLECULES
+// All reusable molecules for the component library
 // ============================================
 
+// Load Poppins from Google Fonts (Sofia Pro fallback for prototyping)
+
+
+// === ICON PATH DATA ===
+const ICON_PATHS = {
+  check: [{ d: "M 5 13 L 9 17 L 19 7", stroke: true }],
+  chevronDown: [{ d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true }],
+  chevronRightFilled: [{ d: "M 9 17 L 14 12 L 9 7 L 9 17 Z", fill: true, stroke: true }],
+  heartUnfilled: [{ d: "M 12 20 C 12 20 4 14 4 8.5 C 4 5.46 6.46 3 9.5 3 C 11.08 3 12 4 12 4 C 12 4 12.92 3 14.5 3 C 17.54 3 20 5.46 20 8.5 C 20 14 12 20 12 20 Z", stroke: true }],
+  dismiss: [{ d: "M 8 8 L 16 16", stroke: true }, { d: "M 16 8 L 8 16", stroke: true }],
+  arrowCTARightIOS: [{ d: "M 14 7 L 19 12 L 14 17", stroke: true }],
+  image: [
+    { d: "M 3 5 L 21 5 L 21 19 L 3 19 L 3 5 Z", stroke: true },
+    { d: "M 8.5 10 C 9.33 10 10 9.33 10 8.5 C 10 7.67 9.33 7 8.5 7 C 7.67 7 7 7.67 7 8.5 C 7 9.33 7.67 10 8.5 10 Z", stroke: true },
+    { d: "M 21 15 L 16 10 L 5 19", stroke: true }
+  ],
+  starFilled: [{ d: "M 12 2 L 15.09 8.26 L 22 9.27 L 17 14.14 L 18.18 21.02 L 12 17.77 L 5.82 21.02 L 7 14.14 L 2 9.27 L 8.91 8.26 L 12 2 Z", fill: true }],
+  starUnfilled: [{ d: "M 12 2 L 15.09 8.26 L 22 9.27 L 17 14.14 L 18.18 21.02 L 12 17.77 L 5.82 21.02 L 7 14.14 L 2 9.27 L 8.91 8.26 L 12 2 Z", stroke: true }],
+};
+
+function Icon({ name, size = 24, color = "#211E22", strokeWidth = 1.5 }) {
+  const paths = ICON_PATHS[name] || [];
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      {paths.map((p, i) => (
+        <path
+          key={i}
+          d={p.d}
+          fill={p.fill ? color : "none"}
+          stroke={p.stroke ? color : "none"}
+          strokeWidth={p.stroke ? strokeWidth : 0}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
+// === PRIMITIVES (for reference and composition) ===
+function TextHeading({ text = "Title", size = "Section Title", alignment = "left", color = tokens.color.label.base }) {
+  const styles = {
+    "Page Title": { fontSize: 27.126, lineHeight: "32.55px", fontWeight: 700 },
+    "Section Title": { fontSize: 21.88, lineHeight: "28.44px", fontWeight: 700 },
+    "Subsection Title": { fontSize: 17.5, lineHeight: "24.5px", fontWeight: 700 },
+    "Bold Body": { fontSize: 16, lineHeight: "20px", fontWeight: 700 }
+  };
+  const s = styles[size] || styles["Section Title"];
+  return <div style={{ fontFamily: tokens.font, fontSize: s.fontSize, lineHeight: s.lineHeight, fontWeight: s.fontWeight, color, textAlign: alignment }}>{text}</div>;
+}
+
+function TextBody({ text = "Body text", size = "Paragraph", color = tokens.color.label.base }) {
+  const sz = size === "Caption" ? { fontSize: 13, lineHeight: "19.5px" } : { fontSize: 16, lineHeight: "24px" };
+  return <p style={{ fontFamily: tokens.font, ...sz, fontWeight: 400, color, margin: 0 }}>{text}</p>;
+}
+
+function TextAction({ text = "See all", size = "Paragraph", color = tokens.color.label.primary }) {
+  const sz = size === "Caption" ? { fontSize: 13, lineHeight: "19.5px" } : { fontSize: 16, lineHeight: "24px" };
+  return <span style={{ fontFamily: tokens.font, ...sz, fontWeight: 400, color, textDecoration: "underline", cursor: "pointer" }}>{text}</span>;
+}
+
+function ImagePlaceholder({ width = "100%", height = 164, radius = 8 }) {
+  return (
+    <div style={{ width, height, borderRadius: radius, background: "#E8E0ED", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+      <Icon name="image" size={32} color="#C4B0D0" />
+    </div>
+  );
+}
+
+// === MOLECULE COMPONENTS ===
+
+// Node: 28460:73563
+export function ListingCollectionTopHeader({
+  title = "Title",
+  subtitle = "Subtitle",
+  showSubtitle = true,
+  showSponsored = true,
+  showCta = true,
+  ctaLabel = "See all"
+}) {
+  return (
+    <div style={{
+      display: "flex",
+      gap: 16,
+      alignItems: "flex-end",
+      width: "100%",
+      padding: "0 16px",
+      boxSizing: "border-box"
+    }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: "1 0 0" }}>
+        <TextHeading text={title} size="Section Title" />
+        {showSubtitle && (
+          <span style={{
+            fontFamily: tokens.font,
+            fontSize: 16,
+            lineHeight: "20px",
+            color: tokens.color.label.base
+          }}>
+            {subtitle}
+          </span>
+        )}
+        {showSponsored && <Sponsored />}
+      </div>
+      {showCta && <TextAction text={ctaLabel} />}
+    </div>
+  );
+}
+
+// Node: 28460:121150
+export function ListingCollectionInlineHeaderImage({ imageUrl = null }) {
+  return (
+    <div style={{
+      width: 140,
+      maxHeight: 70,
+      background: "#A77AD7",
+      borderRadius: 4,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 8
+    }}>
+      {imageUrl ? (
+        <img src={imageUrl} alt="Logo" style={{ maxWidth: "100%", maxHeight: "100%" }} />
+      ) : (
+        <span style={{
+          fontFamily: tokens.font,
+          fontSize: 9,
+          fontWeight: 700,
+          color: "#6A3084",
+          textAlign: "center"
+        }}>
+          Logo or Badge
+        </span>
+      )}
+    </div>
+  );
+}
+
+// Node: 28460:121139
+export function ListingCollectionInlineFixedScrollHeader({
+  title = "Title",
+  subtitle = "Subtitle",
+  showSubtitle = true,
+  showSponsored = true,
+  showCta = true,
+  showImage = true,
+  backgroundColor = "None",
+  horizontalAlignment = "Left",
+  verticalAlignment = "Center",
+  imageNode = null
+}) {
+  const bgMap = {
+    None: "transparent",
+    "Light Gray": tokens.color.surface.neutralSubtle,
+    "Light Brand": tokens.color.surface.primarySubtle
+  };
+  const bg = bgMap[backgroundColor] || "transparent";
+  const hasBg = backgroundColor !== "None";
+  const alignItems = horizontalAlignment === "Center" ? "center" : "flex-start";
+  const justifyContent = verticalAlignment === "Center" ? "center" : verticalAlignment === "Bottom" ? "flex-end" : "flex-start";
+
+  return (
+    <div style={{
+      display: "flex",
+      flexDirection: "column",
+      gap: 16,
+      height: 380,
+      background: bg,
+      borderRadius: hasBg ? 8 : 0,
+      padding: hasBg ? 16 : "0 16px 0 0",
+      alignItems,
+      justifyContent,
+      boxSizing: "border-box"
+    }}>
+      <div style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+        flex: "1 0 0",
+        width: "100%",
+        alignItems,
+        justifyContent
+      }}>
+        {showImage && (imageNode || <ListingCollectionInlineHeaderImage />)}
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+          width: "100%",
+          alignItems
+        }}>
+          <TextHeading
+            text={title}
+            size="Section Title"
+            alignment={horizontalAlignment === "Center" ? "center" : "left"}
+          />
+          {showSubtitle && (
+            <span style={{
+              fontFamily: tokens.font,
+              fontSize: 16,
+              lineHeight: "20px",
+              color: tokens.color.label.base,
+              textAlign: horizontalAlignment === "Center" ? "center" : "left",
+              width: "100%"
+            }}>
+              {subtitle}
+            </span>
+          )}
+          {showCta && <TextAction text="See all" />}
+        </div>
+      </div>
+      {showSponsored && <Sponsored />}
+    </div>
+  );
+}
+
+// Node: 28501:80903
+export function CardRow({ cardCount = 4, cardRenderer = null }) {
+  const defaultCard = () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 164, flex: "1 0 0" }}>
+      <ImagePlaceholder height={164} radius={8} />
+      <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "24px", color: tokens.color.label.base }}>Product Name</span>
+    </div>
+  );
+
+  return (
+    <div style={{
+      display: "flex",
+      gap: 16,
+      overflowX: "auto",
+      paddingLeft: 16,
+      paddingBottom: 8,
+      width: "100%"
+    }}>
+      {Array.from({ length: cardCount }).map((_, i) => (
+        <div key={i}>
+          {cardRenderer ? cardRenderer(i) : defaultCard()}
+        </div>
+      ))}
+      <div style={{ minWidth: 32, flexShrink: 0 }} />
+    </div>
+  );
+}
+
+// Node: 14577:20318 (composed root)
+export function ListingCollectionCarousel({
+  header = "Top",
+  containerWidth = 375,
+  showHeader = true,
+  headerProps = {},
+  cardCount = 4,
+  cardRenderer = null
+}) {
+  return (
+    <div style={{
+      display: "flex",
+      flexDirection: "column",
+      gap: 8,
+      width: containerWidth,
+      overflow: "hidden"
+    }}>
+      {showHeader && header === "Top" && <ListingCollectionTopHeader {...headerProps} />}
+      {showHeader && header === "Inline Scroll" && (
+        <div style={{ display: "flex", gap: 16, paddingLeft: 16, overflowX: "auto" }}>
+          <div style={{ flexShrink: 0, width: 200 }}>
+            <ListingCollectionInlineFixedScrollHeader {...headerProps} />
+          </div>
+          <CardRow cardCount={cardCount} cardRenderer={cardRenderer} />
+        </div>
+      )}
+      {(header === "Top" || !showHeader) && <CardRow cardCount={cardCount} cardRenderer={cardRenderer} />}
+    </div>
+  );
+}
+
+// Node: 28158:15695
+export function ListingCollectionCondensedGridDisplay({
+  title = "Title",
+  subtitle = "Subtitle",
+  showTitle = true,
+  showSubtitle = true,
+  titlePosition = "top",
+  gridItems = null
+}) {
+  const TitleSection = () => (
+    <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
+      {showTitle && (
+        <div style={{ display: "flex", gap: 2, alignItems: "center" }}>
+          <TextHeading text={title} size="Section Title" />
+          <Icon name="arrowCTARightIOS" size={24} color={tokens.color.label.base} />
+        </div>
+      )}
+      {showSubtitle && <TextBody text={subtitle} />}
+    </div>
+  );
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 4, width: 343 }}>
+      {titlePosition === "top" && <TitleSection />}
+      <div style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 2,
+        borderRadius: 8,
+        overflow: "hidden"
+      }}>
+        {gridItems || [0, 1, 2, 3].map(i => (
+          <div key={i} style={{ flex: "1 0 calc(50% - 1px)", minWidth: 160 }}>
+            <ImagePlaceholder height={164} radius={0} />
+          </div>
+        ))}
+      </div>
+      {titlePosition === "bottom" && <TitleSection />}
+    </div>
+  );
+}
+
+// Node: 28875:152835
+export function ListingCollectionCondensedGridCTAOverlay({
+  isOpen = true,
+  title = "Title",
+  onClose = null,
+  gridContent = null
+}) {
+  if (!isOpen) return null;
+
+  return (
+    <div style={{
+      position: "relative",
+      width: 375,
+      height: 400,
+      borderRadius: "8px 8px 0 0",
+      overflow: "hidden"
+    }}>
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        background: tokens.color.veil,
+        zIndex: 1
+      }} />
+      <div style={{
+        position: "absolute",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: 350,
+        background: "#FFFFFF",
+        borderRadius: "8px 8px 0 0",
+        zIndex: 2,
+        display: "flex",
+        flexDirection: "column"
+      }}>
+        <div style={{
+          display: "flex",
+          justifyContent: "center",
+          padding: "10px 0"
+        }}>
+          <div style={{
+            width: 40,
+            height: 4,
+            borderRadius: 4,
+            background: tokens.color.border.base
+          }} />
+        </div>
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          height: 48,
+          paddingRight: 16
+        }}>
+          <div
+            style={{
+              width: 48,
+              height: 48,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer"
+            }}
+            onClick={onClose}
+          >
+            <Icon name="dismiss" size={24} color={tokens.color.label.baseSubtle} />
+          </div>
+        </div>
+        <div style={{ padding: "8px 16px 24px" }}>
+          <TextHeading text={title} size="Page Title" />
+        </div>
+        <div style={{ flex: 1, overflow: "auto", padding: "0 16px" }}>
+          {gridContent || (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+              {[0, 1, 2, 3].map(i => (
+                <div key={i} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <ImagePlaceholder height={164} radius={8} />
+                  <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "24px" }}>Product {i + 1}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Node: 2668:320209
+export function MediaTrayCarousel({ imageCount = 4, images = null }) {
+  const [current, setCurrent] = useState(0);
+
+  return (
+    <div style={{ position: "relative", width: 375, height: 375, overflow: "hidden" }}>
+      <div style={{
+        display: "flex",
+        transition: "transform 0.3s ease",
+        transform: `translateX(-${current * 375}px)`
+      }}>
+        {Array.from({ length: imageCount }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              width: 375,
+              height: 375,
+              flexShrink: 0,
+              background: i % 2 === 0 ? "#E8E0ED" : "#D8CDE5",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center"
+            }}
+          >
+            {images && images[i] ? (
+              <img src={images[i]} alt={`Image ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                <Icon name="image" size={48} color="#A77AD7" />
+                <span style={{ fontFamily: tokens.font, fontSize: 13, color: "#7B5E9B" }}>Image {i + 1}</span>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div style={{
+        position: "absolute",
+        bottom: 12,
+        left: 0,
+        right: 0,
+        display: "flex",
+        justifyContent: "center",
+        gap: 6
+      }}>
+        {Array.from({ length: imageCount }).map((_, i) => (
+          <div
+            key={i}
+            onClick={() => setCurrent(i)}
+            style={{
+              width: i === current ? 20 : 6,
+              height: 6,
+              borderRadius: 3,
+              background: i === current ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+              cursor: "pointer",
+              transition: "all 0.2s"
+            }}
+          />
+        ))}
+      </div>
+      <div style={{
+        position: "absolute",
+        bottom: 12,
+        right: 12,
+        background: tokens.color.veil,
+        borderRadius: 50,
+        padding: "3px 8px 1px",
+        backdropFilter: "blur(5px)"
+      }}>
+        <span style={{
+          fontFamily: tokens.font,
+          fontSize: 13,
+          lineHeight: "19.5px",
+          color: "#FFFFFF"
+        }}>
+          {current + 1}/{imageCount}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// Node: 24631:8850
+export function ValueProp({ text = "Value prop text", size = "Paragraph" }) {
+  return (
+    <div style={{ display: "flex", gap: 8, width: "100%" }}>
+      <div style={{ flexShrink: 0, width: 24, height: 24 }}>
+        <Icon name="check" size={24} color={tokens.color.label.base} />
+      </div>
+      <TextBody text={text} size={size} />
+    </div>
+  );
+}
+
+// Node: 24631:8932
+export function ValuePropList({
+  title = "Title",
+  showTitle = true,
+  showLink = true,
+  propCount = 5,
+  size = "Paragraph",
+  linkText = "Plain Text CTA",
+  valueProps = null
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 343 }}>
+      {showTitle && <TextHeading text={title} size="Subsection Title" />}
+      <div style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: size === "Caption" ? 16 : 12
+      }}>
+        {valueProps ? valueProps : Array.from({ length: propCount }).map((_, i) => (
+          <ValueProp
+            key={i}
+            text={`Value prop ${i + 1} can be two lines of text maximum`}
+            size={size}
+          />
+        ))}
+        {showLink && (
+          <TextAction
+            text={linkText}
+            size={size === "Caption" ? "Caption" : "Paragraph"}
+            color={tokens.color.label.base}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Node: 29701:90305
+export function Sponsored() {
+  return <TextBody text="Sponsored" size="Caption" color={tokens.color.label.baseSubtle} />;
+}
+
+// Node: 32534:14576
+export function FAQ({
+  question = "A question goes here?",
+  answer = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  defaultOpen = false
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 4,
+        width: "100%",
+        cursor: "pointer"
+      }}
+      onClick={() => setOpen(!open)}
+    >
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center"
+      }}>
+        <TextHeading text={question} size="Bold Body" />
+        <div style={{
+          flexShrink: 0,
+          width: 24,
+          height: 24,
+          transition: "transform 0.2s",
+          transform: open ? "rotate(180deg)" : "rotate(0deg)"
+        }}>
+          <Icon name="chevronDown" size={24} color={tokens.color.label.base} />
+        </div>
+      </div>
+      {open && <TextBody text={answer} />}
+    </div>
+  );
+}
+
+// Node: 32534:14676
+export function FAQList({
+  title = "Frequently Asked Questions",
+  faqCount = 5,
+  faqs = null
+}) {
+  const defaultQuestions = [
+    { q: "What happens after I buy?", a: "After your purchase is confirmed, we'll send you an email with tracking information and estimated delivery dates." },
+    { q: "How do returns work?", a: "Most items can be returned within 30 days. Some oversized items have different return policies." },
+    { q: "Do you offer assembly?", a: "Yes, we offer in-home assembly for select furniture items at checkout." },
+    { q: "Is financing available?", a: "We offer several financing options including monthly payment plans." },
+    { q: "How can I track my order?", a: "You can track your order in the app under My Orders, or via the link in your confirmation email." },
+  ];
+
+  const questions = faqs || defaultQuestions;
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 343 }}>
+      <TextHeading text={title} size="Subsection Title" />
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {questions.slice(0, faqCount).map((faq, i) => (
+          <FAQ
+            key={i}
+            question={faq.q}
+            answer={faq.a}
+            defaultOpen={i === 0}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export { tokens, Icon, TextHeading, TextBody, TextAction, ImagePlaceholder };
 
 // ========== From molecules-batch-4-components.jsx ==========
 
 // Deeply hierarchical composition: ListingPricing > PricingGroup > variations + overlays
-
-// Load Poppins (Sofia Pro fallback for prototyping)
-const fl = document.createElement("link");
-fl.href = "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
-fl.rel = "stylesheet";
-if (!document.querySelector('link[href*="Poppins"]')) document.head.appendChild(fl);
-
-// === ICON PATH DATA (subset from homebase-icons.js) ===
-const ICON_PATHS = {
-  information: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 12 11.54 L 12 15.54", stroke: true },
-    { d: "M 12 8.5 L 12 8.5", stroke: true },
-  ],
-  tag: [
-    { d: "M 11.77 4.22 L 4.23 4 L 4 11.54 L 12.2 20.24 L 19.96 12.93 L 11.77 4.22 Z", stroke: true },
-    { d: "M 9.48 9.23 C 9.48 9.51 9.26 9.73 8.98 9.73 C 8.7 9.73 8.48 9.51 8.48 9.23 C 8.48 8.95 8.7 8.73 8.98 8.73 C 9.26 8.73 9.48 8.95 9.48 9.23 Z", fill: true, stroke: true },
-  ],
-  timer: [
-    { d: "M 11.5 8 L 11.5 12.5 L 16 12.5", stroke: true },
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-  ],
-  alert: [
-    { d: "M 12 3 L 21.5 19 L 2.5 19 Z", stroke: true },
-    { d: "M 12 12.99 L 12 7.99", stroke: true },
-    { d: "M 12 15.99 L 12 15.99", stroke: true },
-  ],
-  chevronDown: [
-    { d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true },
-  ],
-};
-
-const Icon = ({ name, color = "#211E22", size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    {(ICON_PATHS[name] || []).map((p, i) => (
-      <path key={i} d={p.d}
-        stroke={p.stroke ? color : undefined}
-        fill={p.fill ? color : "none"}
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-      />
-    ))}
-  </svg>
-);
-
-// === DESIGN TOKENS ===
 
 // ========================
 // MOLECULE: Pro Icon
@@ -1756,830 +2323,6 @@ export const INVENTORY_WIDGET_SPEC = {
 // Add this to your global styles or inject it:
 // @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-// ========== From molecules-batch-6-components.jsx ==========
-
-// Components: Basket Pricing System, Basket Card, Saved Basket Card, Order Summary
-
-// Load Poppins from Google Fonts (Sofia Pro fallback for prototyping)
-
-
-// ============================================
-// PRIMITIVE COMPONENTS (from Homebase)
-// ============================================
-
-function Infobadge({ label = "Label", variation = "Primary", emphasis = "Subtle" }) {
-  const config = {
-    Primary: { Subtle: { bg: tokens.color.background.primarySubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.primary, text: tokens.color.label.inverse } },
-    Neutral: { Subtle: { bg: tokens.color.background.neutralSubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.neutral, text: tokens.color.label.inverse } },
-    Negative: { Subtle: { bg: tokens.color.background.negativeSubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.negative, text: tokens.color.label.inverse } },
-    Positive: { Subtle: { bg: tokens.color.background.positiveSubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.positive, text: tokens.color.label.inverse } },
-    Warning: { Subtle: { bg: tokens.color.background.warningSubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.warning, text: tokens.color.label.inverse } },
-    Sale: { Subtle: { bg: tokens.color.background.saleSubtle, text: tokens.color.label.base }, Prominent: { bg: tokens.color.background.sale, text: tokens.color.label.inverse } },
-  };
-  const { bg, text } = config[variation][emphasis];
-  return (
-    <div style={{ display: "inline-flex", padding: "2px 8px", borderRadius: tokens.radius.small, background: bg, fontFamily: tokens.font, fontSize: tokens.fontSize[500], lineHeight: `${tokens.lineHeight[500]}px`, color: text }}>
-      {label}
-    </div>
-  );
-}
-
-function TextBody({ text = "Text", size = "paragraph", color = "label", style = "regular", align = "left" }) {
-  const colorMap = {
-    label: tokens.color.label.base,
-    muted: tokens.color.label.baseSubtle,
-    sale: tokens.color.label.sale,
-    error: tokens.color.label.negative,
-    success: tokens.color.label.positive,
-    white: tokens.color.label.inverse,
-    primary: tokens.color.label.primary,
-    disabled: tokens.color.label.disabled,
-  };
-  const fontSize = size === "paragraph" ? tokens.fontSize[1000] : tokens.fontSize[500];
-  const lineHeight = size === "paragraph" ? tokens.lineHeight[1000] : tokens.lineHeight[500];
-  const fontWeight = style === "bold" ? tokens.fontWeight.bold : tokens.fontWeight.regular;
-  const fontStyle = style === "italic" ? "italic" : "normal";
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize, lineHeight: `${lineHeight}px`, fontWeight, fontStyle, color: colorMap[color], textAlign: align }}>
-      {text}
-    </span>
-  );
-}
-
-function TextHeading({ text = "Heading", size = "subsection", align = "left" }) {
-  const sizeMap = {
-    page: { fontSize: tokens.fontSize[4000], lineHeight: tokens.lineHeight[4000] },
-    section: { fontSize: tokens.fontSize[3500], lineHeight: tokens.lineHeight[3500] },
-    subsection: { fontSize: tokens.fontSize[2000], lineHeight: tokens.lineHeight[2000] },
-  };
-  const { fontSize, lineHeight } = sizeMap[size];
-  return (
-    <div style={{ fontFamily: tokens.font, fontSize, lineHeight: `${lineHeight}px`, fontWeight: tokens.fontWeight.bold, color: tokens.color.label.base, textAlign: align }}>
-      {text}
-    </div>
-  );
-}
-
-function TextAction({ text = "Action", size = "paragraph", underline = true }) {
-  const fontSize = size === "caption" ? tokens.fontSize[500] : tokens.fontSize[1000];
-  const lineHeight = size === "caption" ? tokens.lineHeight[500] : tokens.lineHeight[1000];
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize, lineHeight: `${lineHeight}px`, color: tokens.color.label.primary, textDecoration: underline ? "underline" : "none", cursor: "pointer" }}>
-      {text}
-    </span>
-  );
-}
-
-function Divider() {
-  return <div style={{ height: 1, background: tokens.color.border.base }} />;
-}
-
-function Button({ variation = "secondary", size = "condensed", label = "Button", fullWidth = false }) {
-  const h = size === "condensed" ? 32 : 48;
-  const px = 32;
-  let bg, border, textColor;
-
-  if (variation === "secondary") {
-    bg = tokens.color.background.secondaryIdle;
-    border = `0.5px solid ${tokens.color.border.primary}`;
-    textColor = tokens.color.label.primary;
-  }
-
-  return (
-    <button style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      height: h,
-      paddingLeft: px,
-      paddingRight: px,
-      width: fullWidth ? "100%" : "auto",
-      background: bg,
-      border,
-      borderRadius: tokens.radius.button,
-      fontFamily: tokens.font,
-      fontSize: tokens.fontSize[1000],
-      lineHeight: `${tokens.lineHeight[1000]}px`,
-      fontWeight: tokens.fontWeight.regular,
-      color: textColor,
-      cursor: "pointer",
-    }}>
-      {label}
-    </button>
-  );
-}
-
-// ============================================
-// BASKET PRICING SUB-COMPONENTS
-// ============================================
-
-function BasketCurrency() {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 21.9, lineHeight: "21.9px", fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.base }}>$</span>
-  );
-}
-
-BasketCurrency.SPEC = {
-  variants: {},
-  states: [],
-  slots: {},
-  tokens: ["color.label.base", "fontWeight.semibold"],
-  primitives: {
-    TextBody: { size: "custom 21.9px/21.9px", weight: "600", note: "Currency symbol, semi-bold not bold" },
-  },
-  notes: "Currency symbol component for basket pricing. Uses Semi Bold (600) weight vs Listing Pricing Bold (700) — deliberate cart de-emphasis.",
-};
-
-// ============================================
-
-function BasketStrikethroughPrice({ amount = "9,999.99" }) {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "16px", color: tokens.color.label.baseSubtle, textDecoration: "line-through" }}>
-      ${amount}
-    </span>
-  );
-}
-
-BasketStrikethroughPrice.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    amount: "Price value string",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.1000"],
-  primitives: {
-    TextBody: { size: "16px/16px", color: "baseSubtle", decoration: "line-through", note: "Previous price" },
-  },
-  notes: "Strikethrough price identical to Listing Pricing system.",
-};
-
-// ============================================
-
-function BasketPricePerItem({ amount = "999.99" }) {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "24px", color: tokens.color.label.baseSubtle }}>
-      ${amount} per item
-    </span>
-  );
-}
-
-BasketPricePerItem.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    amount: "Price value string",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.1000", "lineHeight.1000"],
-  primitives: {
-    TextBody: { size: "paragraph 16px/24px", color: "baseSubtle", note: "Unit price display" },
-  },
-  notes: "Cart-specific component. Not present in Listing Pricing.",
-};
-
-// ============================================
-
-function BasketCustomerPrice({ amount = "9,999.99", showProBadge = false }) {
-  return (
-    <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-      {showProBadge && (
-        <div style={{ width: 17, height: 21, background: tokens.color.brand.primary, borderRadius: "2px 2px 2px 8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ color: "#FFF", fontSize: 9, fontWeight: tokens.fontWeight.bold, fontFamily: tokens.font }}>PRO</span>
-        </div>
-      )}
-      <BasketCurrency />
-      <span style={{ fontFamily: tokens.font, fontSize: 21.9, lineHeight: "21.9px", fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.base }}>{amount}</span>
-    </div>
-  );
-}
-
-BasketCustomerPrice.SPEC = {
-  variants: {
-    showProBadge: [true, false],
-  },
-  states: [],
-  slots: {
-    amount: "Price value string",
-    proBadge: "Optional 17×21px Pro icon",
-  },
-  tokens: ["color.label.base", "color.brand.primary", "spacing.500", "fontWeight.semibold"],
-  primitives: {
-    BasketCurrency: { note: "Dollar sign" },
-    TextBody: { size: "21.9px/21.9px", weight: "600", note: "Customer price value" },
-  },
-  notes: "Semi Bold (600) weight, not Bold (700). Key difference from Listing Pricing.",
-};
-
-// ============================================
-
-function BasketPromoCode({ amount = "9,999.99" }) {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
-      Promo code: -${amount}
-    </span>
-  );
-}
-
-BasketPromoCode.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    amount: "Discount amount string",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
-  primitives: {
-    TextBody: { size: "caption", color: "baseSubtle", note: "Promo code discount line" },
-  },
-  notes: "Cart-specific discount line. Not in Listing Pricing.",
-};
-
-// ============================================
-
-function BasketPromoBadge() {
-  return <Infobadge label="Extra 00% Off with Code" variation="Sale" emphasis="Subtle" />;
-}
-
-BasketPromoBadge.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    label: "Promo message text",
-  },
-  tokens: ["color.background.saleSubtle", "color.label.base"],
-  primitives: {
-    Infobadge: { variation: "Sale", emphasis: "Subtle", note: "Sale badge for promo offers" },
-  },
-  notes: "Uses Sale/Subtle infobadge. Cart-specific.",
-};
-
-// ============================================
-
-function BasketBulkSavingsBadge() {
-  return <Infobadge label="Bulk Savings Applied" variation="Primary" emphasis="Subtle" />;
-}
-
-BasketBulkSavingsBadge.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    label: "Bulk savings message",
-  },
-  tokens: ["color.background.primarySubtle", "color.label.base"],
-  primitives: {
-    Infobadge: { variation: "Primary", emphasis: "Subtle", note: "Primary badge for bulk savings" },
-  },
-  notes: "Uses Primary/Subtle infobadge. Cart-specific.",
-};
-
-// ============================================
-
-function BasketFlashDeals({ time = "00:00:00" }) {
-  return <Infobadge label={`Flash Deal - Ends in ${time}`} variation="Sale" emphasis="Prominent" />;
-}
-
-BasketFlashDeals.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    time: "Countdown timer string (HH:MM:SS)",
-  },
-  tokens: ["color.background.sale", "color.label.inverse"],
-  primitives: {
-    Infobadge: { variation: "Sale", emphasis: "Prominent", note: "Prominent sale badge with countdown" },
-  },
-  notes: "Uses Sale/Prominent (white text on red bg). Includes countdown timer.",
-};
-
-// ============================================
-
-function BasketQuoteDiscount({ quoteId = "12345678", amount = "99.99" }) {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
-      Quote #{quoteId}: -${amount}
-    </span>
-  );
-}
-
-BasketQuoteDiscount.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    quoteId: "Quote number string",
-    amount: "Discount amount string",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
-  primitives: {
-    TextBody: { size: "caption", color: "baseSubtle", note: "Quote discount line" },
-  },
-  notes: "Cart-specific discount line. Not in Listing Pricing.",
-};
-
-// ============================================
-
-function BasketEmployeeDiscount({ amount = "99.99" }) {
-  return (
-    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
-      Employee Discount: -${amount}
-    </span>
-  );
-}
-
-BasketEmployeeDiscount.SPEC = {
-  variants: {},
-  states: [],
-  slots: {
-    amount: "Discount amount string",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
-  primitives: {
-    TextBody: { size: "caption", color: "baseSubtle", note: "Employee discount line" },
-  },
-  notes: "Cart-specific discount line. Not in Listing Pricing.",
-};
-
-// ============================================
-
-function BasketPricing({
-  customerPrice = "9,999.99",
-  showProBadge = false,
-  showStrikethrough = true,
-  strikethroughPrice = "9,999.99",
-  showPricePerItem = true,
-  perItemPrice = "999.99",
-  showFlashDeal = false,
-  flashDealTime = "00:00:00",
-  showPromoBadge = true,
-  showBulkSavings = true,
-  showPromoCode = true,
-  promoCodeAmount = "9,999.99",
-  showQuoteDiscount = false,
-  quoteId = "12345678",
-  quoteAmount = "99.99",
-  showEmployeeDiscount = false,
-  employeeAmount = "99.99"
-}) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "baseline" }}>
-        <BasketCustomerPrice amount={customerPrice} showProBadge={showProBadge} />
-        {showStrikethrough && <BasketStrikethroughPrice amount={strikethroughPrice} />}
-      </div>
-      {showPricePerItem && <BasketPricePerItem amount={perItemPrice} />}
-      {showFlashDeal && <BasketFlashDeals time={flashDealTime} />}
-      {showPromoBadge && <BasketPromoBadge />}
-      {showBulkSavings && <BasketBulkSavingsBadge />}
-      {showPromoCode && <BasketPromoCode amount={promoCodeAmount} />}
-      {showQuoteDiscount && <BasketQuoteDiscount quoteId={quoteId} amount={quoteAmount} />}
-      {showEmployeeDiscount && <BasketEmployeeDiscount amount={employeeAmount} />}
-    </div>
-  );
-}
-
-BasketPricing.SPEC = {
-  variants: {
-    showProBadge: [true, false],
-    showStrikethrough: [true, false],
-    showPricePerItem: [true, false],
-    showFlashDeal: [true, false],
-    showPromoBadge: [true, false],
-    showBulkSavings: [true, false],
-    showPromoCode: [true, false],
-    showQuoteDiscount: [true, false],
-    showEmployeeDiscount: [true, false],
-  },
-  states: [],
-  slots: {
-    customerPrice: "Current price with optional Pro badge",
-    strikethroughPrice: "Previous/list price",
-    pricePerItem: "Unit price display",
-    flashDeals: "Flash deal badge with countdown",
-    promoBadge: "Promo code offer badge",
-    bulkSavingsBadge: "Bulk savings badge",
-    promoCode: "Applied promo code discount line",
-    quoteDiscount: "Quote discount line",
-    employeeDiscount: "Employee discount line",
-  },
-  tokens: ["spacing.500"],
-  primitives: {
-    BasketCustomerPrice: { note: "Main customer-facing price, Semi Bold 600" },
-    BasketStrikethroughPrice: { note: "Previous price" },
-    BasketPricePerItem: { note: "Per-item price (cart-specific)" },
-    BasketFlashDeals: { note: "Flash deal badge (Sale/Prominent)" },
-    BasketPromoBadge: { note: "Promo offer badge (Sale/Subtle)" },
-    BasketBulkSavingsBadge: { note: "Bulk savings badge (Primary/Subtle)" },
-    BasketPromoCode: { note: "Applied promo code line" },
-    BasketQuoteDiscount: { note: "Quote discount line" },
-    BasketEmployeeDiscount: { note: "Employee discount line" },
-  },
-  notes: "Parallel to Listing Pricing but distinct. Customer Price uses Semi Bold (600) vs Listing Bold (700). Includes cart-specific elements: price per item, promo code, quote, employee discount. Flash deals, promo badges, bulk savings badges not in Listing Pricing. Vertical gap 2px between lines.",
-};
-
-// ============================================
-// BASKET CARD SUBTITLE
-// ============================================
-
-function BasketCardSubtitle({ manufacturer = "Manufacturer Name", storeName = "Store Name", showStore = true }) {
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center" }}>
-      <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle, paddingRight: 5 }}>
-        {manufacturer}
-      </span>
-      {showStore && (
-        <>
-          <span style={{ fontFamily: tokens.font, fontSize: 13, color: tokens.color.label.baseSubtle, padding: "0 5px" }}>|</span>
-          <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
-            Added from {storeName}
-          </span>
-        </>
-      )}
-    </div>
-  );
-}
-
-BasketCardSubtitle.SPEC = {
-  variants: {
-    showStore: [true, false],
-  },
-  states: [],
-  slots: {
-    manufacturer: "Manufacturer name (126px max width)",
-    storeName: "Store name for 'Added from' label",
-    separator: "Pipe character separator",
-  },
-  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
-  primitives: {
-    TextBody: { size: "caption", color: "baseSubtle", note: "Manufacturer and store names" },
-  },
-  notes: "Cart-specific subtitle. Wraps with 5px gap around separator. Manufacturer capped at 126px width.",
-};
-
-// ============================================
-// PLACEHOLDER HELPERS FOR BASKET CARD DEMO
-// ============================================
-
-function PlaceholderImage({ size = 120 }) {
-  return (
-    <div style={{ width: size, height: size, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: tokens.color.label.baseSubtle }}>
-      {size}×{size}
-    </div>
-  );
-}
-
-function ReviewStars({ size = "small" }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-      <div style={{ display: "flex", gap: 4 }}>
-        {[...Array(5)].map((_, i) => (
-          <span key={i} style={{ color: tokens.color.label.base, fontSize: size === "small" ? 16 : 32 }}>★</span>
-        ))}
-      </div>
-      <TextBody text="(123)" size="caption" color="muted" />
-    </div>
-  );
-}
-
-function SelectedChoices() {
-  return <TextBody text="Color: Beige, Size: Queen" size="caption" color="muted" />;
-}
-
-function NumericStepper() {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, height: 40, width: 108 }}>
-      <button style={{ width: 40, height: 40, borderRadius: tokens.radius.button, border: `1px solid ${tokens.color.border.tertiaryIdle}`, background: tokens.color.background.tertiaryIdle, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-        <Icon name="decrease" color={tokens.color.label.base} size={24} />
-      </button>
-      <span style={{ fontFamily: tokens.font, fontSize: 16, fontWeight: tokens.fontWeight.bold, color: tokens.color.label.base }}>1</span>
-      <button style={{ width: 40, height: 40, borderRadius: tokens.radius.button, border: `1px solid ${tokens.color.border.tertiaryIdle}`, background: tokens.color.background.tertiaryIdle, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-        <Icon name="increase" color={tokens.color.label.base} size={24} />
-      </button>
-    </div>
-  );
-}
-
-function ShippingWidget() {
-  return (
-    <div style={{ padding: 16, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
-      <TextBody text="FREE Delivery: Mon, Mar 24" size="paragraph" color="label" style="bold" />
-    </div>
-  );
-}
-
-function StatusMessage() {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 12, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
-      <Icon name="information" color={tokens.color.label.base} size={24} />
-      <TextBody text="Item price has changed since you added it to your cart" size="caption" color="label" />
-    </div>
-  );
-}
-
-function AddOnService({ name = "Protection Plan", price = "$49.99", icon = "protection" }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, height: 48, padding: 12, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
-      <div style={{ width: 20, height: 20, border: `1.5px solid ${tokens.color.border.tertiaryIdle}`, borderRadius: 2 }} />
-      <Icon name={icon} color={tokens.color.label.base} size={24} />
-      <div style={{ flex: 1 }}>
-        <TextBody text={name} size="caption" color="label" />
-      </div>
-      <TextBody text={price} size="caption" color="label" />
-      <TextAction text="Details" size="caption" />
-    </div>
-  );
-}
-
-// ============================================
-// BASKET CARD (ACTIVE)
-// ============================================
-
-function BasketCard({
-  showInventory = true,
-  showPartOfSet = true,
-  showPersonalization = true,
-  showStatusMessage = true,
-  showServices = true
-}) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 375, fontFamily: tokens.font }}>
-      {showStatusMessage && <StatusMessage />}
-      <div style={{ display: "flex", gap: 16 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, width: 120 }}>
-          <PlaceholderImage size={120} />
-          {showInventory && <TextBody text="2 Left in Stock" size="paragraph" color="label" />}
-          {showPartOfSet && <Infobadge label="Part of Set" variation="Neutral" emphasis="Subtle" />}
-        </div>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <TextBody text="Product Name" size="paragraph" color="label" />
-            <BasketCardSubtitle />
-            <ReviewStars />
-            <SelectedChoices />
-            {showPersonalization && <TextBody text="Personalize: Letter: S, Last Name: Smith" size="caption" color="muted" />}
-          </div>
-          <BasketPricing />
-          <NumericStepper />
-          <TextAction text="Save for Later" size="caption" />
-          <TextAction text="Remove" size="caption" />
-        </div>
-      </div>
-      <ShippingWidget />
-      {showServices && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <AddOnService name="Professional Assembly" price="$95.99" icon="tag" />
-          <AddOnService />
-        </div>
-      )}
-    </div>
-  );
-}
-
-BasketCard.SPEC = {
-  variants: {
-    display: ["cart", "descoped"],
-    showInventory: [true, false],
-    showPartOfSet: [true, false],
-    showPersonalization: [true, false],
-    showStatusMessage: [true, false],
-    showServices: [true, false],
-  },
-  states: [],
-  slots: {
-    statusMessage: "Error/notification bar at top",
-    image: "120×120px product image with flag and favorite button",
-    inventoryWidget: "Stock level message",
-    partOfSetBadge: "Neutral/Subtle infobadge",
-    productName: "Paragraph text",
-    subtitle: "Manufacturer + store name",
-    reviews: "Review stars with count",
-    selectedChoices: "Variant selections (caption)",
-    personalization: "Custom text (caption)",
-    pricing: "BasketPricing composition",
-    numericStepper: "Quantity control",
-    saveForLater: "Text action link",
-    remove: "Text action link",
-    shippingWidget: "Delivery promise",
-    services: "Add-on services list",
-  },
-  tokens: ["spacing.500", "spacing.1000", "spacing.2000"],
-  primitives: {
-    BasketPricing: { note: "Full pricing composition with all toggles" },
-    BasketCardSubtitle: { note: "Manufacturer + store" },
-    TextBody: { note: "Product name (paragraph), choices/personalization (caption)" },
-    ReviewStars: { size: "small", note: "Rating display" },
-    Infobadge: { variation: "Neutral", emphasis: "Subtle", note: "Part of Set badge" },
-    TextAction: { size: "caption", note: "Save for Later and Remove links" },
-    Icon: { name: "information", note: "Status message icon" },
-  },
-  notes: "Mobile layout (≤639px): 3 rows stacked. Image 120×120px, 8px radius. Image-content gap 16px. Zone B (info) internal gap 2px. Zone D (pricing) gap 2px. Zone E (actions) gap 8px. Row gap 8px between image/info, shipping, services. Tablet+ (≥640px) uses 2-column layout with 200×200px image (DESCOPED). Full slot composition includes image, title, subtitle, pricing, numeric stepper, reviews, action buttons, shipping, services. Status messages and inventory widget are optional toggles.",
-};
-
-// ============================================
-// SAVED BASKET CARD
-// ============================================
-
-function SavedBasketCard({ containerSize = "mobile" }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: containerSize === "mobile" ? 375 : 640, fontFamily: tokens.font }}>
-      <div style={{ display: "flex", gap: 16 }}>
-        <PlaceholderImage size={120} />
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <TextBody text="Product Name" size="paragraph" color="label" />
-            <BasketCardSubtitle />
-            <SelectedChoices />
-          </div>
-          <BasketPricing
-            showProBadge={true}
-            showStrikethrough={true}
-            showPricePerItem={true}
-            showFlashDeal={true}
-            showBulkSavings={false}
-            showPromoCode={false}
-            showPromoBadge={false}
-            showQuoteDiscount={false}
-            showEmployeeDiscount={false}
-          />
-        </div>
-      </div>
-      <Button variation="secondary" size="condensed" label="Add to Cart" fullWidth={true} />
-      <div style={{ textAlign: "center" }}>
-        <TextAction text="Remove" size="caption" />
-      </div>
-    </div>
-  );
-}
-
-SavedBasketCard.SPEC = {
-  variants: {
-    containerSize: ["mobile", "tablet"],
-  },
-  states: [],
-  slots: {
-    image: "120×120px product image (200×200px on tablet+)",
-    productName: "Paragraph text",
-    subtitle: "Manufacturer + store name",
-    selectedChoices: "Variant selections (caption)",
-    pricing: "Reduced BasketPricing (customer + strikethrough + per item + flash deal only)",
-    addToCartButton: "Secondary button, condensed 32px, full width",
-    remove: "Text action link (centered)",
-  },
-  tokens: ["spacing.500", "spacing.1000", "spacing.2000"],
-  primitives: {
-    BasketPricing: { toggles: "customer, strikethrough, pricePerItem, flashDeal", note: "Reduced pricing vs active card" },
-    BasketCardSubtitle: { note: "Manufacturer + store" },
-    TextBody: { note: "Product name (paragraph), choices (caption)" },
-    Button: { variation: "secondary", size: "condensed", note: "Add to Cart CTA" },
-    TextAction: { size: "caption", note: "Remove link" },
-  },
-  notes: "Simplified version of BasketCard. Missing: reviews, personalization, numeric stepper, shipping widget, services, inventory, part of set badge, status messages. Pricing is reduced (no bulk savings, promo code, quote, employee discount). Primary action is Add to Cart button (secondary condensed 32px pill, full width). Mobile (≤639px): 2 rows, image 120px. Tablet+ (≥640px): 3 columns, image 200px. Remove link is centered below Add to Cart.",
-};
-
-// ============================================
-// ORDER SUMMARY
-// ============================================
-
-function OrderSummary({
-  itemCount = 2,
-  showProSavings = false,
-  showBulkSavings = false,
-  showPromoCode = false,
-  promoCodeName = "WeWinTogether",
-  showBonusCredits = false,
-  showGiftCard = false,
-  showEmployeeDiscount = false,
-  employeeQuote = "191319414",
-  showWayfairRewards = false,
-  showLoyaltyBanner = false,
-  savingsAmount = "100"
-}) {
-  const LineItem = ({ label, value, sub, showRemove = false }) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <TextBody text={label} size="paragraph" color="label" />
-        <TextBody text={value} size="paragraph" color="label" />
-      </div>
-      {sub && (
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <TextBody text={sub} size="caption" color="muted" />
-          {showRemove && <TextAction text="Remove" size="caption" />}
-        </div>
-      )}
-    </div>
-  );
-
-  return (
-    <div style={{ width: 343, background: tokens.color.surface.base, padding: "16px 32px", fontFamily: tokens.font, display: "flex", flexDirection: "column", gap: 12 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <TextHeading text={`Order Summary (${itemCount})`} size="subsection" align="center" />
-
-        {showLoyaltyBanner && (
-          <div style={{ background: tokens.color.background.premiumShipping, borderRadius: tokens.radius.medium, padding: "8px 8px", display: "flex", alignItems: "center", gap: 4 }}>
-            <span style={{ fontSize: 20 }}>💎</span>
-            <span style={{ fontSize: 13, flex: 1, fontFamily: tokens.font }}>
-              You'll earn an <span style={{ textDecoration: "underline" }}>estimated</span>{" "}
-              <span style={{ fontWeight: tokens.fontWeight.semibold, color: tokens.color.brand.primary }}>$XX.XX</span> in Wayfair Rewards!
-            </span>
-          </div>
-        )}
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <LineItem label="Item Subtotal (x)" value="$582.97" />
-            <LineItem label="Services (x)" value="$14.99" />
-            {showProSavings && <LineItem label="Pro Savings" value="-$10.99" />}
-            {showBulkSavings && <LineItem label="Bulk Savings" value="-$10.99" />}
-            <LineItem label="Delivery" value="FREE" />
-            {showPromoCode && <LineItem label="Promo Code" value="-$99.99" sub={promoCodeName} showRemove={true} />}
-            {showBonusCredits && <LineItem label="Bonus Credits" value="-$99.99" sub="Remaining $20.00" showRemove={true} />}
-            {showGiftCard && <LineItem label="Gift Card **** ADD" value="-$99.99" sub="Remaining $1.00" showRemove={true} />}
-            {showEmployeeDiscount && <LineItem label="Employee Discount" value="-$99.99" sub={`Quote (#${employeeQuote})`} showRemove={true} />}
-            {showWayfairRewards && <LineItem label="Wayfair Rewards" value="-$99.99" sub="Remaining $0.00" showRemove={true} />}
-            <LineItem label="Tax" value="$37.38" />
-          </div>
-
-          <Divider />
-
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <TextBody text="Total" size="subsection" style="bold" />
-            <TextBody text="$635.34" size="subsection" style="bold" />
-          </div>
-
-          <div style={{ textAlign: "center", fontSize: 13, padding: 4 }}>
-            <span style={{ fontFamily: tokens.font }}>You are saving </span>
-            <span style={{ fontFamily: tokens.font, fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.positive }}>${savingsAmount}</span>
-            <span style={{ fontFamily: tokens.font }}> on this order!</span>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <Button variation="secondary" size="condensed" label="Apply Gift Card ($1)" fullWidth={true} />
-        <Button variation="secondary" size="condensed" label="Add Gift Card/Promo Code" fullWidth={true} />
-      </div>
-    </div>
-  );
-}
-
-OrderSummary.SPEC = {
-  variants: {
-    showProSavings: [true, false],
-    showBulkSavings: [true, false],
-    showPromoCode: [true, false],
-    showBonusCredits: [true, false],
-    showGiftCard: [true, false],
-    showEmployeeDiscount: [true, false],
-    showWayfairRewards: [true, false],
-    showLoyaltyBanner: [true, false],
-  },
-  states: [],
-  slots: {
-    title: "Subsection Title heading with item count",
-    loyaltyBanner: "Optional premium shipping background banner with gem icon",
-    lineItems: "Item subtotal, services, savings, delivery, discounts, tax (all with label/value pairs)",
-    divider: "1px border.base divider",
-    total: "Bold subsection title for total line",
-    savingsBanner: "Centered caption with positive amount in green Semi Bold",
-    giftCardButton: "Secondary condensed button",
-    promoCodeButton: "Secondary condensed button",
-  },
-  tokens: [
-    "spacing.500",
-    "spacing.1000",
-    "spacing.1500",
-    "spacing.2000",
-    "color.surface.base",
-    "color.background.premiumShipping",
-    "color.label.positive",
-    "radius.medium",
-  ],
-  primitives: {
-    TextHeading: { size: "subsection", align: "center", note: "Order Summary (count) title" },
-    TextBody: { size: "paragraph/caption", note: "Line labels and values" },
-    TextAction: { size: "caption", note: "Remove links for discount lines" },
-    Divider: { note: "1px separator before total" },
-    Button: { variation: "secondary", size: "condensed", note: "Gift card and promo code CTAs" },
-  },
-  notes: "Width 343px. Padding 16px vertical, 32px horizontal. Title centered Bold 17.5px. Line items 16px paragraph left/right-aligned. Sub-labels 13px caption baseSubtle with optional Remove link. Divider 1px border.base. Total Bold 17.5px space-between. Savings banner caption centered with positive amount in label.positive Semi Bold. Loyalty banner uses background.premiumShipping with 33×34px gem icon. Section gap 16px, line item gap 12px, container gap 12px. Always-visible lines: Item Subtotal, Services, Delivery, Tax, Total, Savings Banner. Optional lines with Remove: Promo Code, Bonus Credits, Gift Card, Employee Discount, Wayfair Rewards.",
-};
-
-// ============================================
-
-export {
-  BasketCurrency,
-  BasketStrikethroughPrice,
-  BasketPricePerItem,
-  BasketCustomerPrice,
-  BasketPromoCode,
-  BasketPromoBadge,
-  BasketBulkSavingsBadge,
-  BasketFlashDeals,
-  BasketQuoteDiscount,
-  BasketEmployeeDiscount,
-  BasketPricing,
-  BasketCardSubtitle,
-  BasketCard,
-  SavedBasketCard,
-  OrderSummary,
-};
-
 // ========== From molecules-batch-8-components.jsx ==========
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3036,19 +2779,704 @@ export function InYourCart({ itemCount = "1-2" }) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+
+
+// ============================================
+// BASKET/CART COMPONENTS
+// Promoted from feedback.jsx non-exported helpers
+// ============================================
+
+export function BasketCurrency() {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 21.9, lineHeight: "21.9px", fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.base }}>$</span>
+  );
+}
+
+BasketCurrency.SPEC = {
+  variants: {},
+  states: [],
+  slots: {},
+  tokens: ["color.label.base", "fontWeight.semibold"],
+  primitives: {
+    TextBody: { size: "custom 21.9px/21.9px", weight: "600", note: "Currency symbol, semi-bold not bold" },
+  },
+  notes: "Currency symbol component for basket pricing. Uses Semi Bold (600) weight vs Listing Pricing Bold (700) — deliberate cart de-emphasis.",
+};
+
+// ============================================
+
+export function BasketStrikethroughPrice({ amount = "9,999.99" }) {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "16px", color: tokens.color.label.baseSubtle, textDecoration: "line-through" }}>
+      ${amount}
+    </span>
+  );
+}
+
+BasketStrikethroughPrice.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    amount: "Price value string",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.1000"],
+  primitives: {
+    TextBody: { size: "16px/16px", color: "baseSubtle", decoration: "line-through", note: "Previous price" },
+  },
+  notes: "Strikethrough price identical to Listing Pricing system.",
+};
+
+// ============================================
+
+export function BasketPricePerItem({ amount = "999.99" }) {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 16, lineHeight: "24px", color: tokens.color.label.baseSubtle }}>
+      ${amount} per item
+    </span>
+  );
+}
+
+BasketPricePerItem.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    amount: "Price value string",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.1000", "lineHeight.1000"],
+  primitives: {
+    TextBody: { size: "paragraph 16px/24px", color: "baseSubtle", note: "Unit price display" },
+  },
+  notes: "Cart-specific component. Not present in Listing Pricing.",
+};
+
+// ============================================
+
+export function BasketCustomerPrice({ amount = "9,999.99", showProBadge = false }) {
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+      {showProBadge && (
+        <div style={{ width: 17, height: 21, background: tokens.color.brand.primary, borderRadius: "2px 2px 2px 8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span style={{ color: "#FFF", fontSize: 9, fontWeight: tokens.fontWeight.bold, fontFamily: tokens.font }}>PRO</span>
+        </div>
+      )}
+      <BasketCurrency />
+      <span style={{ fontFamily: tokens.font, fontSize: 21.9, lineHeight: "21.9px", fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.base }}>{amount}</span>
+    </div>
+  );
+}
+
+BasketCustomerPrice.SPEC = {
+  variants: {
+    showProBadge: [true, false],
+  },
+  states: [],
+  slots: {
+    amount: "Price value string",
+    proBadge: "Optional 17×21px Pro icon",
+  },
+  tokens: ["color.label.base", "color.brand.primary", "spacing.500", "fontWeight.semibold"],
+  primitives: {
+    BasketCurrency: { note: "Dollar sign" },
+    TextBody: { size: "21.9px/21.9px", weight: "600", note: "Customer price value" },
+  },
+  notes: "Semi Bold (600) weight, not Bold (700). Key difference from Listing Pricing.",
+};
+
+// ============================================
+
+export function BasketPromoCode({ amount = "9,999.99" }) {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
+      Promo code: -${amount}
+    </span>
+  );
+}
+
+BasketPromoCode.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    amount: "Discount amount string",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
+  primitives: {
+    TextBody: { size: "caption", color: "baseSubtle", note: "Promo code discount line" },
+  },
+  notes: "Cart-specific discount line. Not in Listing Pricing.",
+};
+
+// ============================================
+
+export function BasketPromoBadge() {
+  return <Infobadge label="Extra 00% Off with Code" variation="Sale" emphasis="Subtle" />;
+}
+
+BasketPromoBadge.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    label: "Promo message text",
+  },
+  tokens: ["color.background.saleSubtle", "color.label.base"],
+  primitives: {
+    Infobadge: { variation: "Sale", emphasis: "Subtle", note: "Sale badge for promo offers" },
+  },
+  notes: "Uses Sale/Subtle infobadge. Cart-specific.",
+};
+
+// ============================================
+
+export function BasketBulkSavingsBadge() {
+  return <Infobadge label="Bulk Savings Applied" variation="Primary" emphasis="Subtle" />;
+}
+
+BasketBulkSavingsBadge.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    label: "Bulk savings message",
+  },
+  tokens: ["color.background.primarySubtle", "color.label.base"],
+  primitives: {
+    Infobadge: { variation: "Primary", emphasis: "Subtle", note: "Primary badge for bulk savings" },
+  },
+  notes: "Uses Primary/Subtle infobadge. Cart-specific.",
+};
+
+// ============================================
+
+export function BasketFlashDeals({ time = "00:00:00" }) {
+  return <Infobadge label={`Flash Deal - Ends in ${time}`} variation="Sale" emphasis="Prominent" />;
+}
+
+BasketFlashDeals.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    time: "Countdown timer string (HH:MM:SS)",
+  },
+  tokens: ["color.background.sale", "color.label.inverse"],
+  primitives: {
+    Infobadge: { variation: "Sale", emphasis: "Prominent", note: "Prominent sale badge with countdown" },
+  },
+  notes: "Uses Sale/Prominent (white text on red bg). Includes countdown timer.",
+};
+
+// ============================================
+
+export function BasketQuoteDiscount({ quoteId = "12345678", amount = "99.99" }) {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
+      Quote #{quoteId}: -${amount}
+    </span>
+  );
+}
+
+BasketQuoteDiscount.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    quoteId: "Quote number string",
+    amount: "Discount amount string",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
+  primitives: {
+    TextBody: { size: "caption", color: "baseSubtle", note: "Quote discount line" },
+  },
+  notes: "Cart-specific discount line. Not in Listing Pricing.",
+};
+
+// ============================================
+
+export function BasketEmployeeDiscount({ amount = "99.99" }) {
+  return (
+    <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
+      Employee Discount: -${amount}
+    </span>
+  );
+}
+
+BasketEmployeeDiscount.SPEC = {
+  variants: {},
+  states: [],
+  slots: {
+    amount: "Discount amount string",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
+  primitives: {
+    TextBody: { size: "caption", color: "baseSubtle", note: "Employee discount line" },
+  },
+  notes: "Cart-specific discount line. Not in Listing Pricing.",
+};
+
+// ============================================
+
+export function BasketPricing({
+  customerPrice = "9,999.99",
+  showProBadge = false,
+  showStrikethrough = true,
+  strikethroughPrice = "9,999.99",
+  showPricePerItem = true,
+  perItemPrice = "999.99",
+  showFlashDeal = false,
+  flashDealTime = "00:00:00",
+  showPromoBadge = true,
+  showBulkSavings = true,
+  showPromoCode = true,
+  promoCodeAmount = "9,999.99",
+  showQuoteDiscount = false,
+  quoteId = "12345678",
+  quoteAmount = "99.99",
+  showEmployeeDiscount = false,
+  employeeAmount = "99.99"
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "baseline" }}>
+        <BasketCustomerPrice amount={customerPrice} showProBadge={showProBadge} />
+        {showStrikethrough && <BasketStrikethroughPrice amount={strikethroughPrice} />}
+      </div>
+      {showPricePerItem && <BasketPricePerItem amount={perItemPrice} />}
+      {showFlashDeal && <BasketFlashDeals time={flashDealTime} />}
+      {showPromoBadge && <BasketPromoBadge />}
+      {showBulkSavings && <BasketBulkSavingsBadge />}
+      {showPromoCode && <BasketPromoCode amount={promoCodeAmount} />}
+      {showQuoteDiscount && <BasketQuoteDiscount quoteId={quoteId} amount={quoteAmount} />}
+      {showEmployeeDiscount && <BasketEmployeeDiscount amount={employeeAmount} />}
+    </div>
+  );
+}
+
+BasketPricing.SPEC = {
+  variants: {
+    showProBadge: [true, false],
+    showStrikethrough: [true, false],
+    showPricePerItem: [true, false],
+    showFlashDeal: [true, false],
+    showPromoBadge: [true, false],
+    showBulkSavings: [true, false],
+    showPromoCode: [true, false],
+    showQuoteDiscount: [true, false],
+    showEmployeeDiscount: [true, false],
+  },
+  states: [],
+  slots: {
+    customerPrice: "Current price with optional Pro badge",
+    strikethroughPrice: "Previous/list price",
+    pricePerItem: "Unit price display",
+    flashDeals: "Flash deal badge with countdown",
+    promoBadge: "Promo code offer badge",
+    bulkSavingsBadge: "Bulk savings badge",
+    promoCode: "Applied promo code discount line",
+    quoteDiscount: "Quote discount line",
+    employeeDiscount: "Employee discount line",
+  },
+  tokens: ["spacing.500"],
+  primitives: {
+    BasketCustomerPrice: { note: "Main customer-facing price, Semi Bold 600" },
+    BasketStrikethroughPrice: { note: "Previous price" },
+    BasketPricePerItem: { note: "Per-item price (cart-specific)" },
+    BasketFlashDeals: { note: "Flash deal badge (Sale/Prominent)" },
+    BasketPromoBadge: { note: "Promo offer badge (Sale/Subtle)" },
+    BasketBulkSavingsBadge: { note: "Bulk savings badge (Primary/Subtle)" },
+    BasketPromoCode: { note: "Applied promo code line" },
+    BasketQuoteDiscount: { note: "Quote discount line" },
+    BasketEmployeeDiscount: { note: "Employee discount line" },
+  },
+  notes: "Parallel to Listing Pricing but distinct. Customer Price uses Semi Bold (600) vs Listing Bold (700). Includes cart-specific elements: price per item, promo code, quote, employee discount. Flash deals, promo badges, bulk savings badges not in Listing Pricing. Vertical gap 2px between lines.",
+};
+
+// ============================================
+// BASKET CARD SUBTITLE
+// ============================================
+
+export function BasketCardSubtitle({ manufacturer = "Manufacturer Name", storeName = "Store Name", showStore = true }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center" }}>
+      <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle, paddingRight: 5 }}>
+        {manufacturer}
+      </span>
+      {showStore && (
+        <>
+          <span style={{ fontFamily: tokens.font, fontSize: 13, color: tokens.color.label.baseSubtle, padding: "0 5px" }}>|</span>
+          <span style={{ fontFamily: tokens.font, fontSize: 13, lineHeight: "19.5px", color: tokens.color.label.baseSubtle }}>
+            Added from {storeName}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
+BasketCardSubtitle.SPEC = {
+  variants: {
+    showStore: [true, false],
+  },
+  states: [],
+  slots: {
+    manufacturer: "Manufacturer name (126px max width)",
+    storeName: "Store name for 'Added from' label",
+    separator: "Pipe character separator",
+  },
+  tokens: ["color.label.baseSubtle", "fontSize.500", "lineHeight.500"],
+  primitives: {
+    TextBody: { size: "caption", color: "baseSubtle", note: "Manufacturer and store names" },
+  },
+  notes: "Cart-specific subtitle. Wraps with 5px gap around separator. Manufacturer capped at 126px width.",
+};
+
+// ============================================
+// PLACEHOLDER HELPERS FOR BASKET CARD DEMO
+// ============================================
+
+function PlaceholderImage({ size = 120 }) {
+  return (
+    <div style={{ width: size, height: size, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: tokens.color.label.baseSubtle }}>
+      {size}×{size}
+    </div>
+  );
+}
+
+function ReviewStars({ size = "small" }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ display: "flex", gap: 4 }}>
+        {[...Array(5)].map((_, i) => (
+          <span key={i} style={{ color: tokens.color.label.base, fontSize: size === "small" ? 16 : 32 }}>★</span>
+        ))}
+      </div>
+      <TextBody text="(123)" size="caption" color="muted" />
+    </div>
+  );
+}
+
+function SelectedChoices() {
+  return <TextBody text="Color: Beige, Size: Queen" size="caption" color="muted" />;
+}
+
+function NumericStepper() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8, height: 40, width: 108 }}>
+      <button style={{ width: 40, height: 40, borderRadius: tokens.radius.button, border: `1px solid ${tokens.color.border.tertiaryIdle}`, background: tokens.color.background.tertiaryIdle, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+        <Icon name="decrease" color={tokens.color.label.base} size={24} />
+      </button>
+      <span style={{ fontFamily: tokens.font, fontSize: 16, fontWeight: tokens.fontWeight.bold, color: tokens.color.label.base }}>1</span>
+      <button style={{ width: 40, height: 40, borderRadius: tokens.radius.button, border: `1px solid ${tokens.color.border.tertiaryIdle}`, background: tokens.color.background.tertiaryIdle, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+        <Icon name="increase" color={tokens.color.label.base} size={24} />
+      </button>
+    </div>
+  );
+}
+
+function ShippingWidget() {
+  return (
+    <div style={{ padding: 16, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
+      <TextBody text="FREE Delivery: Mon, Mar 24" size="paragraph" color="label" style="bold" />
+    </div>
+  );
+}
+
+function StatusMessage() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 12, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
+      <Icon name="information" color={tokens.color.label.base} size={24} />
+      <TextBody text="Item price has changed since you added it to your cart" size="caption" color="label" />
+    </div>
+  );
+}
+
+function AddOnService({ name = "Protection Plan", price = "$49.99", icon = "protection" }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, height: 48, padding: 12, background: tokens.color.surface.neutralSubtle, borderRadius: tokens.radius.medium }}>
+      <div style={{ width: 20, height: 20, border: `1.5px solid ${tokens.color.border.tertiaryIdle}`, borderRadius: 2 }} />
+      <Icon name={icon} color={tokens.color.label.base} size={24} />
+      <div style={{ flex: 1 }}>
+        <TextBody text={name} size="caption" color="label" />
+      </div>
+      <TextBody text={price} size="caption" color="label" />
+      <TextAction text="Details" size="caption" />
+    </div>
+  );
+}
+
+// ============================================
+// BASKET CARD (ACTIVE)
+// ============================================
+
+export function BasketCard({
+  showInventory = true,
+  showPartOfSet = true,
+  showPersonalization = true,
+  showStatusMessage = true,
+  showServices = true
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: 375, fontFamily: tokens.font }}>
+      {showStatusMessage && <StatusMessage />}
+      <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, width: 120 }}>
+          <PlaceholderImage size={120} />
+          {showInventory && <TextBody text="2 Left in Stock" size="paragraph" color="label" />}
+          {showPartOfSet && <Infobadge label="Part of Set" variation="Neutral" emphasis="Subtle" />}
+        </div>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <TextBody text="Product Name" size="paragraph" color="label" />
+            <BasketCardSubtitle />
+            <ReviewStars />
+            <SelectedChoices />
+            {showPersonalization && <TextBody text="Personalize: Letter: S, Last Name: Smith" size="caption" color="muted" />}
+          </div>
+          <BasketPricing />
+          <NumericStepper />
+          <TextAction text="Save for Later" size="caption" />
+          <TextAction text="Remove" size="caption" />
+        </div>
+      </div>
+      <ShippingWidget />
+      {showServices && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <AddOnService name="Professional Assembly" price="$95.99" icon="tag" />
+          <AddOnService />
+        </div>
+      )}
+    </div>
+  );
+}
+
+BasketCard.SPEC = {
+  variants: {
+    display: ["cart", "descoped"],
+    showInventory: [true, false],
+    showPartOfSet: [true, false],
+    showPersonalization: [true, false],
+    showStatusMessage: [true, false],
+    showServices: [true, false],
+  },
+  states: [],
+  slots: {
+    statusMessage: "Error/notification bar at top",
+    image: "120×120px product image with flag and favorite button",
+    inventoryWidget: "Stock level message",
+    partOfSetBadge: "Neutral/Subtle infobadge",
+    productName: "Paragraph text",
+    subtitle: "Manufacturer + store name",
+    reviews: "Review stars with count",
+    selectedChoices: "Variant selections (caption)",
+    personalization: "Custom text (caption)",
+    pricing: "BasketPricing composition",
+    numericStepper: "Quantity control",
+    saveForLater: "Text action link",
+    remove: "Text action link",
+    shippingWidget: "Delivery promise",
+    services: "Add-on services list",
+  },
+  tokens: ["spacing.500", "spacing.1000", "spacing.2000"],
+  primitives: {
+    BasketPricing: { note: "Full pricing composition with all toggles" },
+    BasketCardSubtitle: { note: "Manufacturer + store" },
+    TextBody: { note: "Product name (paragraph), choices/personalization (caption)" },
+    ReviewStars: { size: "small", note: "Rating display" },
+    Infobadge: { variation: "Neutral", emphasis: "Subtle", note: "Part of Set badge" },
+    TextAction: { size: "caption", note: "Save for Later and Remove links" },
+    Icon: { name: "information", note: "Status message icon" },
+  },
+  notes: "Mobile layout (≤639px): 3 rows stacked. Image 120×120px, 8px radius. Image-content gap 16px. Zone B (info) internal gap 2px. Zone D (pricing) gap 2px. Zone E (actions) gap 8px. Row gap 8px between image/info, shipping, services. Tablet+ (≥640px) uses 2-column layout with 200×200px image (DESCOPED). Full slot composition includes image, title, subtitle, pricing, numeric stepper, reviews, action buttons, shipping, services. Status messages and inventory widget are optional toggles.",
+};
+
+// ============================================
+// SAVED BASKET CARD
+// ============================================
+
+export function SavedBasketCard({ containerSize = "mobile" }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, width: containerSize === "mobile" ? 375 : 640, fontFamily: tokens.font }}>
+      <div style={{ display: "flex", gap: 16 }}>
+        <PlaceholderImage size={120} />
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <TextBody text="Product Name" size="paragraph" color="label" />
+            <BasketCardSubtitle />
+            <SelectedChoices />
+          </div>
+          <BasketPricing
+            showProBadge={true}
+            showStrikethrough={true}
+            showPricePerItem={true}
+            showFlashDeal={true}
+            showBulkSavings={false}
+            showPromoCode={false}
+            showPromoBadge={false}
+            showQuoteDiscount={false}
+            showEmployeeDiscount={false}
+          />
+        </div>
+      </div>
+      <Button variation="secondary" size="condensed" label="Add to Cart" fullWidth={true} />
+      <div style={{ textAlign: "center" }}>
+        <TextAction text="Remove" size="caption" />
+      </div>
+    </div>
+  );
+}
+
+SavedBasketCard.SPEC = {
+  variants: {
+    containerSize: ["mobile", "tablet"],
+  },
+  states: [],
+  slots: {
+    image: "120×120px product image (200×200px on tablet+)",
+    productName: "Paragraph text",
+    subtitle: "Manufacturer + store name",
+    selectedChoices: "Variant selections (caption)",
+    pricing: "Reduced BasketPricing (customer + strikethrough + per item + flash deal only)",
+    addToCartButton: "Secondary button, condensed 32px, full width",
+    remove: "Text action link (centered)",
+  },
+  tokens: ["spacing.500", "spacing.1000", "spacing.2000"],
+  primitives: {
+    BasketPricing: { toggles: "customer, strikethrough, pricePerItem, flashDeal", note: "Reduced pricing vs active card" },
+    BasketCardSubtitle: { note: "Manufacturer + store" },
+    TextBody: { note: "Product name (paragraph), choices (caption)" },
+    Button: { variation: "secondary", size: "condensed", note: "Add to Cart CTA" },
+    TextAction: { size: "caption", note: "Remove link" },
+  },
+  notes: "Simplified version of BasketCard. Missing: reviews, personalization, numeric stepper, shipping widget, services, inventory, part of set badge, status messages. Pricing is reduced (no bulk savings, promo code, quote, employee discount). Primary action is Add to Cart button (secondary condensed 32px pill, full width). Mobile (≤639px): 2 rows, image 120px. Tablet+ (≥640px): 3 columns, image 200px. Remove link is centered below Add to Cart.",
+};
+
+// ============================================
+// ORDER SUMMARY
+// ============================================
+
+export function OrderSummary({
+  itemCount = 2,
+  showProSavings = false,
+  showBulkSavings = false,
+  showPromoCode = false,
+  promoCodeName = "WeWinTogether",
+  showBonusCredits = false,
+  showGiftCard = false,
+  showEmployeeDiscount = false,
+  employeeQuote = "191319414",
+  showWayfairRewards = false,
+  showLoyaltyBanner = false,
+  savingsAmount = "100"
+}) {
+  const LineItem = ({ label, value, sub, showRemove = false }) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <TextBody text={label} size="paragraph" color="label" />
+        <TextBody text={value} size="paragraph" color="label" />
+      </div>
+      {sub && (
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <TextBody text={sub} size="caption" color="muted" />
+          {showRemove && <TextAction text="Remove" size="caption" />}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div style={{ width: 343, background: tokens.color.surface.base, padding: "16px 32px", fontFamily: tokens.font, display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <TextHeading text={`Order Summary (${itemCount})`} size="subsection" align="center" />
+
+        {showLoyaltyBanner && (
+          <div style={{ background: tokens.color.background.premiumShipping, borderRadius: tokens.radius.medium, padding: "8px 8px", display: "flex", alignItems: "center", gap: 4 }}>
+            <span style={{ fontSize: 20 }}>💎</span>
+            <span style={{ fontSize: 13, flex: 1, fontFamily: tokens.font }}>
+              You'll earn an <span style={{ textDecoration: "underline" }}>estimated</span>{" "}
+              <span style={{ fontWeight: tokens.fontWeight.semibold, color: tokens.color.brand.primary }}>$XX.XX</span> in Wayfair Rewards!
+            </span>
+          </div>
+        )}
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <LineItem label="Item Subtotal (x)" value="$582.97" />
+            <LineItem label="Services (x)" value="$14.99" />
+            {showProSavings && <LineItem label="Pro Savings" value="-$10.99" />}
+            {showBulkSavings && <LineItem label="Bulk Savings" value="-$10.99" />}
+            <LineItem label="Delivery" value="FREE" />
+            {showPromoCode && <LineItem label="Promo Code" value="-$99.99" sub={promoCodeName} showRemove={true} />}
+            {showBonusCredits && <LineItem label="Bonus Credits" value="-$99.99" sub="Remaining $20.00" showRemove={true} />}
+            {showGiftCard && <LineItem label="Gift Card **** ADD" value="-$99.99" sub="Remaining $1.00" showRemove={true} />}
+            {showEmployeeDiscount && <LineItem label="Employee Discount" value="-$99.99" sub={`Quote (#${employeeQuote})`} showRemove={true} />}
+            {showWayfairRewards && <LineItem label="Wayfair Rewards" value="-$99.99" sub="Remaining $0.00" showRemove={true} />}
+            <LineItem label="Tax" value="$37.38" />
+          </div>
+
+          <Divider />
+
+          <div style={{ display: "flex", justifyContent: "space-between" }}>
+            <TextBody text="Total" size="subsection" style="bold" />
+            <TextBody text="$635.34" size="subsection" style="bold" />
+          </div>
+
+          <div style={{ textAlign: "center", fontSize: 13, padding: 4 }}>
+            <span style={{ fontFamily: tokens.font }}>You are saving </span>
+            <span style={{ fontFamily: tokens.font, fontWeight: tokens.fontWeight.semibold, color: tokens.color.label.positive }}>${savingsAmount}</span>
+            <span style={{ fontFamily: tokens.font }}> on this order!</span>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <Button variation="secondary" size="condensed" label="Apply Gift Card ($1)" fullWidth={true} />
+        <Button variation="secondary" size="condensed" label="Add Gift Card/Promo Code" fullWidth={true} />
+      </div>
+    </div>
+  );
+}
+
+OrderSummary.SPEC = {
+  variants: {
+    showProSavings: [true, false],
+    showBulkSavings: [true, false],
+    showPromoCode: [true, false],
+    showBonusCredits: [true, false],
+    showGiftCard: [true, false],
+    showEmployeeDiscount: [true, false],
+    showWayfairRewards: [true, false],
+    showLoyaltyBanner: [true, false],
+  },
+  states: [],
+  slots: {
+    title: "Subsection Title heading with item count",
+    loyaltyBanner: "Optional premium shipping background banner with gem icon",
+    lineItems: "Item subtotal, services, savings, delivery, discounts, tax (all with label/value pairs)",
+    divider: "1px border.base divider",
+    total: "Bold subsection title for total line",
+    savingsBanner: "Centered caption with positive amount in green Semi Bold",
+    giftCardButton: "Secondary condensed button",
+    promoCodeButton: "Secondary condensed button",
+  },
+  tokens: [
+    "spacing.500",
+    "spacing.1000",
+    "spacing.1500",
+    "spacing.2000",
+    "color.surface.base",
+    "color.background.premiumShipping",
+    "color.label.positive",
+    "radius.medium",
+  ],
+  primitives: {
+    TextHeading: { size: "subsection", align: "center", note: "Order Summary (count) title" },
+    TextBody: { size: "paragraph/caption", note: "Line labels and values" },
+    TextAction: { size: "caption", note: "Remove links for discount lines" },
+    Divider: { note: "1px separator before total" },
+    Button: { variation: "secondary", size: "condensed", note: "Gift card and promo code CTAs" },
+  },
+  notes: "Width 343px. Padding 16px vertical, 32px horizontal. Title centered Bold 17.5px. Line items 16px paragraph left/right-aligned. Sub-labels 13px caption baseSubtle with optional Remove link. Divider 1px border.base. Total Bold 17.5px space-between. Savings banner caption centered with positive amount in label.positive Semi Bold. Loyalty banner uses background.premiumShipping with 33×34px gem icon. Section gap 16px, line item gap 12px, container gap 12px. Always-visible lines: Item Subtotal, Services, Delivery, Tax, Total, Savings Banner. Optional lines with Remove: Promo Code, Bonus Credits, Gift Card, Employee Discount, Wayfair Rewards.",
+};
+
+// ============================================
+
+
+// ═══════════════════════════════════════════════════════════════════
 // EXPORTS
 // ═══════════════════════════════════════════════════════════════════
 
-export default {
-  ContactInfo,
-  ListingTitle,
-  TableListRow,
-  TableList,
-  BaseVizcon,
-  Vizcon,
-  ReviewCard,
-  ReviewsHeader,
-  FreeShippingEyebrowBanner,
-  InYourCartContent,
-  InYourCart,
-};

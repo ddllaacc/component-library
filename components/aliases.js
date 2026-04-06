@@ -19,6 +19,11 @@ import {
   PricingSuffix,
   OpenBoxPrice,
   BrandNewPrice,
+  BasketCard,
+  SavedBasketCard,
+  BasketPricing,
+  BasketCardSubtitle,
+  OrderSummary,
 } from "./index.js";
 
 // PRIMITIVES
@@ -67,12 +72,10 @@ export const FinancingPriceTransformationMessage = FinancingMessage;
 // NAMING CONVENTION ALIASES
 // Common variations that might be searched for
 
-// Title case variations
-export const BasketCard = null; // Not yet implemented — see validation report E.3
-export const SavedBasketCard = null; // Not yet implemented — see validation report E.4
-export const BasketPricing = null; // Not yet implemented — see validation report E.1
-export const BasketCardSubtitle = null; // Not yet implemented — see validation report E.2
-export const OrderSummary = null; // Not yet implemented — see validation report E.5
+// Basket/Cart components — now implemented in molecules.jsx
+export { BasketCard, SavedBasketCard, BasketPricing, BasketCardSubtitle, OrderSummary };
+
+// Not yet implemented
 export const ServicesList = null; // Not yet implemented — see validation report E.6
 
 // Documented but not implemented (Collection/Editorial/Shipping domain)

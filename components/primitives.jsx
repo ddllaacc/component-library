@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { tokens, icons } from "./tokens.js";
+import { tokens, icons } from "./tokens.jsx";
 
 // ============================================
 // HOMEBASE PRIMITIVES

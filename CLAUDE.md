@@ -1,15 +1,22 @@
 # Wayfair iOS Component Library — Claude Code Project Rules
 
-## How to Build a Screen (Follow This Exactly)
+## Before Anything Else
 
-1. **Read this entire file before doing anything.**
-2. **Read `screen-templates.md`** and identify the target screen. If the user described a screen instead of naming one, find the closest match and confirm.
-3. **Check the domain routing table below.** Load only `components/tokens.js`, `components/primitives.jsx`, and the domain files listed for that screen type.
-4. **Build the screen using only components from those files.** Every molecule and primitive you use must come from the library. Do not create a component from scratch if one already exists.
-5. **If you need a component that doesn't exist**, build it using tokens from `tokens.js` and primitives from `primitives.jsx`. Follow the format in `batch-1-component-library.jsx`. Include a `COMPONENT_SPEC` object.
+1. **Read this entire file.**
+2. **Start the prototype dev server.** All screen building and component work happens inside `prototype/`. Run `cd prototype && npm run dev` if it's not already running. Every output you produce is a `.jsx` file inside `prototype/src/pages/` (create the folder if it doesn't exist). Never produce standalone HTML files for screen prototypes.
+
+---
+
+## How to Build a Screen
+
+1. **Read `screen-templates.md`** and identify the target screen. If the user described a screen instead of naming one, find the closest match and confirm.
+2. **Create a new page file** at `prototype/src/pages/ScreenName.jsx`. Import `tokens.jsx`, `primitives.jsx`, and `molecules.jsx`. For checkout screens, also import `checkout.jsx`.
+3. **Build the screen using only components from the library.** Every molecule and primitive you use must come from the library. Do not create a component from scratch if one already exists.
+4. **If you need a component that doesn't exist**, build it using tokens from `tokens.jsx` and primitives from `primitives.jsx`. Follow the format in `batch-1-component-library.jsx`. Include a `COMPONENT_SPEC` object. Place it in a new file at `prototype/src/components/` (not in the main `components/` library).
+5. **Update `prototype/src/App.jsx`** to add a route or link to the new page so it's accessible from the browser.
 6. **If a screen template contradicts `component-contract.md`**, stop and flag the deviation. Do not silently improvise.
 
-Do not skip steps. Do not load all files at once. Do not generate a screen without first confirming which components you'll use.
+Do not skip steps. Do not generate a screen without first confirming which components you'll use.
 
 ---
 
@@ -17,47 +24,53 @@ Do not skip steps. Do not load all files at once. Do not generate a screen witho
 
 ```
 component-library/
-  components/           ← The working library (load from here)
-    tokens.js           ← Colors, spacing, typography, radius, font loader, icon constants
+  components/
+    tokens.jsx          ← Colors, spacing, typography, radius, font loader, icon constants
     primitives.jsx      ← All Homebase primitives (atoms)
-    listing.jsx         ← Listing cards, collections, pricing
-    cart.jsx            ← Basket, checkout, order summary, payment, donations
-    pdp.jsx             ← Shipping, vizcon, reviews, table list
-    content.jsx         ← Collection, editorial, testimonial, FAQ
-    feedback.jsx        ← Promotional overlays, financing, offers
+    molecules.jsx       ← All shared molecules (listing, pricing, reviews, cart, content, etc.)
+    checkout.jsx        ← Checkout-specific components (payment, product, service, order summary, donation)
     index.js            ← Re-exports + FULL_MANIFEST
     aliases.js          ← Name mappings for backward compatibility
-  component-contract.md ← Master spec: tokens, primitives, molecules, composition rules
-  screen-templates.md   ← 30 app screen templates with layout and component references
-  homebase-icons.js     ← 116 system icons as SVG path data constants
-  batch-1-component-library.jsx ← Format reference for clean component structure
-  component-library-maintenance-playbook.md ← How to add/update/remove components
+  prototype/            ← Vite + React dev environment
+    src/
+      components/       ← Symlink to ../../components/
+      pages/            ← Screen prototypes go here
+  component-contract.md
+  screen-templates.md
+  homebase-icons.js
 ```
 
 ---
 
 ## Domain Routing
 
-Always load `components/tokens.js` and `components/primitives.jsx`. Then add domain files based on screen type:
+Always import `tokens.jsx` and `primitives.jsx`. Then:
 
-| Screen type | Also load |
+| Screen type | Also import |
 |---|---|
-| Home, Browse, PLP, Search, Discovery | `listing.jsx`, `content.jsx`, `feedback.jsx` |
-| PDP | `pdp.jsx`, `feedback.jsx` |
-| Cart, Checkout | `cart.jsx` |
-| Editorial, Collections, Events | `content.jsx` |
-| Promotional overlays, Financing | `feedback.jsx` |
+| Any screen | `molecules.jsx` |
+| Checkout flows | `molecules.jsx` + `checkout.jsx` |
 
-When a screen spans domains, load all relevant files. When in doubt, check `index.js` for the full manifest.
+The old multi-file domain routing is gone. `molecules.jsx` contains everything. Load it for every screen. For checkout-specific screens, also load `checkout.jsx`.
+
+---
+
+## Output Rules
+
+- **All prototype output goes in `prototype/src/pages/`** as `.jsx` files.
+- **Never produce standalone `.html` files** for screen prototypes. The library is React. Use it natively.
+- **Never copy component code into page files.** Import from the symlinked `components/` directory.
+- **New components created during prototyping** go in `prototype/src/components/` (separate from the main library). If they prove stable, they get promoted to the main library later via the maintenance playbook.
+- **iPhone frame wrapper**: If the user wants a device frame, use the `IPhoneFrame` wrapper component at `prototype/src/components/IPhoneFrame.jsx`. If it doesn't exist yet, create it as a reusable wrapper that any page can import.
 
 ---
 
 ## Styling Rules
 
 ### Typography
-- **Primary font**: Poppins (load via Google Fonts using the `loadFonts()` helper in `tokens.js`)
-- **Fallback font**: Sofia Pro
-- Font sizes, weights, and line heights are defined in `tokens.js` typography tokens
+- **Primary font**: Sofia Pro (system-installed)
+- **Fallback font**: Poppins (loaded in `prototype/src/global.css`)
+- Font sizes, weights, and line heights come from `tokens.jsx` typography tokens
 
 ### Icons
 - All icons are inline SVG path data defined as constants in `homebase-icons.js`
@@ -65,7 +78,7 @@ When a screen spans domains, load all relevant files. When in doubt, check `inde
 - 5 component-specific hardcoded SVGs are acceptable (documented in validation)
 
 ### Colors and Spacing
-- Use only token values from `tokens.js`
+- Use only token values from `tokens.jsx`
 - No magic numbers for colors, spacing, padding, margin, or border-radius
 - Wayfair purple: `tokens.colors.primary.purple` (not a hex literal)
 
@@ -93,13 +106,15 @@ Molecules document their primitive composition in `COMPONENT_SPEC.primitives`. S
 
 ## What Not To Do
 
-- Do not load all domain files at once — use the routing table
+- Do not produce HTML files for prototyping — use JSX inside `prototype/`
+- Load `molecules.jsx` for any screen. It contains all shared components.
+- Only add `checkout.jsx` when building checkout-specific screens.
 - Do not generate components from scratch without checking the library first
 - Do not use `import` statements for icons — use the constants from `homebase-icons.js`
 - Do not hardcode hex colors, pixel values for spacing, or font sizes
 - Do not create a component that duplicates one in the contract under a different name
 - Do not guess at component behavior — check `component-contract.md` for the documented spec
-- Do not modify library files in `components/` during screen assembly — those are stable. If a component needs updating, follow `component-library-maintenance-playbook.md`
+- Do not modify library files in `components/` during screen prototyping — those are stable. If a component needs updating, follow `component-library-maintenance-playbook.md`
 
 ---
 

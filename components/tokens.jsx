@@ -50,7 +50,7 @@ export const tokens = {
   },
   spacing: { 500: 4, 1000: 8, 1500: 12, 2000: 16, 2500: 20, 3000: 24, 4000: 32, 5000: 40, 6000: 48 },
   radius: { small: 4, medium: 8, large: 12, button: 50, round: 9999 },
-  font: "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif",
+  font: "'Sofia Pro', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif",
   fontSize: { 7000: 40, 6000: 32, 5000: 28, 4000: 27.126, 3500: 21.88, 2000: 17.5, 1000: 16, 500: 13 },
   lineHeight: { 7000: 48, 6000: 38.4, 5000: 33.6, 4000: 32.55, 3500: 28.44, 2000: 24.5, 1000: 24, 500: 19.5 },
   fontWeight: { regular: 400, medium: 500, semibold: 600, bold: 700 },
