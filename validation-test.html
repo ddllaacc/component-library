@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component Library Validation Test</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .test-section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .test-section h2 {
+      margin-top: 0;
+      color: #7B189F;
+    }
+    .status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .status.pass {
+      background: #B3DBB3;
+      color: #245728;
+    }
+    .status.fail {
+      background: #F8C4C4;
+      color: #9B1000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Component Library Validation Test</h1>
+
+  <div class="test-section">
+    <h2>Test 1: tokens.js</h2>
+    <div id="test-tokens"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 2: primitives.jsx - Button Component</h2>
+    <div id="test-button"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 3: listing.jsx - ListingCollectionTopHeader</h2>
+    <div id="test-listing"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 4: homebase-icons.js</h2>
+    <div id="test-icons"></div>
+  </div>
+
+  <script type="module">
+    import { tokens } from './components/tokens.js';
+    import { Button } from './components/primitives.jsx';
+    import { ListingCollectionTopHeader } from './components/listing.jsx';
+    import { icons } from './homebase-icons.js';
+
+    const { createElement: h } = React;
+    const { createRoot } = ReactDOM;
+
+    // Test 1: tokens.js
+    try {
+      const hasColors = tokens.color && tokens.color.brand && tokens.color.brand.primary;
+      const hasSpacing = tokens.spacing && tokens.spacing[1000];
+      const hasTypography = tokens.font;
+      const hasRadius = tokens.radius && tokens.radius.medium;
+
+      if (hasColors && hasSpacing && hasTypography && hasRadius) {
+        document.getElementById('test-tokens').innerHTML = `
+          <span class="status pass">PASS</span>
+          <div style="margin-top: 10px;">
+            <strong>Tokens loaded successfully:</strong>
+            <ul>
+              <li>Brand Primary: ${tokens.color.brand.primary}</li>
+              <li>Spacing 1000: ${tokens.spacing[1000]}px</li>
+              <li>Font: ${tokens.font}</li>
+              <li>Radius Medium: ${tokens.radius.medium}px</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        throw new Error('Missing token groups');
+      }
+    } catch (err) {
+      document.getElementById('test-tokens').innerHTML = `
+        <span class="status fail">FAIL</span>
+        <div style="margin-top: 10px; color: #9B1000;">
+          <strong>Error:</strong> ${err.message}
+        </div>
+      `;
+    }
+
+    // Test 2: Button Component
+    try {
+      const root = createRoot(document.getElementById('test-button'));
+      root.render(h('div', { style: { display: 'flex', gap: '12px', flexDirection: 'column' } },
+        h('div', null, h('span', { className: 'status pass' }, 'PASS')),
+        h('div', { style: { marginTop: '10px' } },
+          h('strong', null, 'Button rendered successfully:'),
+          h('div', { style: { marginTop: '10px', display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+            h(Button, { variation: 'primary', label: 'Primary Button' }),
+            h(Button, { variation: 'secondary', label: 'Secondary' }),
+            h(Button, { variation: 'tertiary', label: 'Tertiary' })
+          )
+        )
+      ));
+    } catch (err) {
+      document.getElementById('test-button').innerHTML = `
+        <span class="status fail">FAIL</span>
+        <div style="margin-top: 10px; color: #9B1000;">
+          <strong>Error:</strong> ${err.message}<br>
+          <pre style="margin-top: 8px; padding: 8px; background: #f5f5f5; border-radius: 4px; overflow-x: auto;">${err.stack}</pre>
+        </div>
+      `;
+    }
+
+    // Test 3: ListingCollectionTopHeader
+    try {
+      const root = createRoot(document.getElementById('test-listing'));
+      root.render(h('div', { style: { display: 'flex', gap: '12px', flexDirection: 'column' } },
+        h('div', null, h('span', { className: 'status pass' }, 'PASS')),
+        h('div', { style: { marginTop: '10px' } },
+          h('strong', null, 'ListingCollectionTopHeader rendered successfully:'),
+          h('div', { style: { marginTop: '10px', background: '#f5f5f5', padding: '16px', borderRadius: '8px' } },
+            h(ListingCollectionTopHeader, {
+              title: 'Featured Products',
+              subtitle: 'Curated for you',
+              ctaLabel: 'See all'
+            })
+          )
+        )
+      ));
+    } catch (err) {
+      document.getElementById('test-listing').innerHTML = `
+        <span class="status fail">FAIL</span>
+        <div style="margin-top: 10px; color: #9B1000;">
+          <strong>Error:</strong> ${err.message}<br>
+          <pre style="margin-top: 8px; padding: 8px; background: #f5f5f5; border-radius: 4px; overflow-x: auto;">${err.stack}</pre>
+        </div>
+      `;
+    }
+
+    // Test 4: homebase-icons.js
+    try {
+      const iconCount = Object.keys(icons).length;
+      const hasAccountIcon = icons.account && icons.account.paths;
+      const hasAlertIcon = icons.alert && icons.alert.paths;
+
+      if (iconCount >= 100 && hasAccountIcon && hasAlertIcon) {
+        document.getElementById('test-icons').innerHTML = `
+          <span class="status pass">PASS</span>
+          <div style="margin-top: 10px;">
+            <strong>Icons loaded successfully:</strong>
+            <ul>
+              <li>Total icons: ${iconCount}</li>
+              <li>Account icon paths: ${icons.account.paths.length}</li>
+              <li>Alert icon paths: ${icons.alert.paths.length}</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        throw new Error(`Expected 100+ icons, got ${iconCount}`);
+      }
+    } catch (err) {
+      document.getElementById('test-icons').innerHTML = `
+        <span class="status fail">FAIL</span>
+        <div style="margin-top: 10px; color: #9B1000;">
+          <strong>Error:</strong> ${err.message}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

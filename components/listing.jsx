@@ -631,51 +631,6 @@ export { tokens, Icon, TextHeading, TextBody, TextAction, ImagePlaceholder };
 
 // Deeply hierarchical composition: ListingPricing > PricingGroup > variations + overlays
 
-// Load Poppins (Sofia Pro fallback for prototyping)
-const fl = document.createElement("link");
-fl.href = "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
-fl.rel = "stylesheet";
-if (!document.querySelector('link[href*="Poppins"]')) document.head.appendChild(fl);
-
-// === ICON PATH DATA (subset from homebase-icons.js) ===
-const ICON_PATHS = {
-  information: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 12 11.54 L 12 15.54", stroke: true },
-    { d: "M 12 8.5 L 12 8.5", stroke: true },
-  ],
-  tag: [
-    { d: "M 11.77 4.22 L 4.23 4 L 4 11.54 L 12.2 20.24 L 19.96 12.93 L 11.77 4.22 Z", stroke: true },
-    { d: "M 9.48 9.23 C 9.48 9.51 9.26 9.73 8.98 9.73 C 8.7 9.73 8.48 9.51 8.48 9.23 C 8.48 8.95 8.7 8.73 8.98 8.73 C 9.26 8.73 9.48 8.95 9.48 9.23 Z", fill: true, stroke: true },
-  ],
-  timer: [
-    { d: "M 11.5 8 L 11.5 12.5 L 16 12.5", stroke: true },
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-  ],
-  alert: [
-    { d: "M 12 3 L 21.5 19 L 2.5 19 Z", stroke: true },
-    { d: "M 12 12.99 L 12 7.99", stroke: true },
-    { d: "M 12 15.99 L 12 15.99", stroke: true },
-  ],
-  chevronDown: [
-    { d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true },
-  ],
-};
-
-const Icon2 = ({ name, color = "#211E22", size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    {(ICON_PATHS[name] || []).map((p, i) => (
-      <path key={i} d={p.d}
-        stroke={p.stroke ? color : undefined}
-        fill={p.fill ? color : "none"}
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-      />
-    ))}
-  </svg>
-);
-
-// === DESIGN TOKENS ===
-
 // ========================
 // MOLECULE: Pro Icon
 // ========================
@@ -1455,10 +1410,6 @@ CONDITIONAL RENDERING LOGIC:
 // Reviews: Review Card, Reviews Header
 // Homescreen: Free Shipping Eyebrow Banner, In Your Cart
 // ═══════════════════════════════════════════════════════════════════
-
-// Load Poppins (Sofia Pro fallback for prototyping)
-  return <div style={{ display: "flex", gap, alignItems: "center", paddingBottom: 2 }}>{stars}</div>;
-};
 
 const Button2 = ({ variation = "primary", size = "default", label = "Label", condensed = false }) => {
   const h = condensed ? 32 : size === "condensed" ? 40 : 48;

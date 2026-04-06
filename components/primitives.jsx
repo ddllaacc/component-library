@@ -7,7 +7,81 @@ import { tokens, icons } from "./tokens.js";
 // ============================================
 
 // Button Component (from button-component-library.jsx)
-export function Button({ variation = "primary", state = "idle", size = "default", label = "Label", showLeftIcon = true, showRightIcon = false, iconOnly = false, fullWidth = false }
+export function Button({ variation = "primary", state = "idle", size = "default", label = "Label", showLeftIcon = true, showRightIcon = false, iconOnly = false, fullWidth = false }) {
+  const h = size === "condensed" ? 40 : 48;
+  const px = iconOnly ? 0 : 32;
+  const minW = iconOnly ? h : "auto";
+  const fontSize = 16;
+  const lineHeight = "24px";
+  const gap = 4;
+  const isDisabled = state === "disabled";
+  const isLoading = state === "loading";
+  const isActive = state === "active";
+
+  let bg, border, textColor, textDecoration = "none";
+
+  switch (variation) {
+    case "primary":
+      bg = isDisabled ? tokens.color.background.disabled : tokens.color.background.primary;
+      border = "none";
+      textColor = tokens.color.label.inverse;
+      break;
+    case "secondary":
+      bg = tokens.color.background.secondaryIdle;
+      border = `1px solid ${isDisabled ? tokens.color.border.disabled : tokens.color.border.secondaryIdle}`;
+      textColor = isDisabled ? tokens.color.label.disabled : tokens.color.label.base;
+      break;
+    case "tertiary":
+      bg = tokens.color.background.tertiaryIdle;
+      border = "none";
+      textColor = isDisabled ? tokens.color.label.disabled : tokens.color.label.primary;
+      textDecoration = isDisabled ? "none" : "underline";
+      break;
+    case "destructive":
+      bg = isDisabled ? tokens.color.background.disabled : tokens.color.background.negative;
+      border = "none";
+      textColor = tokens.color.label.inverse;
+      break;
+    case "minimal":
+      bg = "transparent";
+      border = "none";
+      textColor = isDisabled ? tokens.color.label.disabled : tokens.color.label.primary;
+      textDecoration = isDisabled ? "none" : "underline";
+      break;
+    default:
+      bg = tokens.color.background.primary;
+      border = "none";
+      textColor = tokens.color.label.inverse;
+  }
+
+  return (
+    <div style={{
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap,
+      height: h,
+      paddingLeft: px,
+      paddingRight: px,
+      minWidth: minW,
+      width: fullWidth ? "100%" : "auto",
+      background: bg,
+      border,
+      borderRadius: tokens.radius.button,
+      fontFamily: tokens.font,
+      fontSize,
+      lineHeight,
+      fontWeight: 400,
+      color: textColor,
+      cursor: isDisabled ? "not-allowed" : "pointer",
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      boxSizing: "border-box",
+    }}>
+      {!iconOnly && <span style={{ textDecoration }}>{label}</span>}
+    </div>
+  );
+}
 
 Button.SPEC = {
   variants: { variation: ["primary", "secondary", "tertiary", "destructive", "minimal"], state: ["idle", "active", "disabled", "loading"], size: ["default", "condensed"] },
@@ -2132,69 +2206,6 @@ export { tokens };
 
 // Version: 2.2.0
 
-// ─── SHARED TOKENS ───
-
-// ─── ICON DATA ───
-const ICON_PATHS = {
-  dismiss: [
-    { d: "M 16 16 L 8 8", stroke: true },
-    { d: "M 8 16 L 16 8", stroke: true },
-  ],
-  information: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 12 11.54 L 12 15.54", stroke: true },
-    { d: "M 12 8.5 L 12 8.5", stroke: true },
-  ],
-  success: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 16 8.46 L 11.24 15.54 L 8 12.24", stroke: true },
-  ],
-  warning: [
-    { d: "M 12 4 L 3 19.31 L 21 19.31 L 12 4 Z", stroke: true },
-    { d: "M 12 13.61 L 12 9.32", stroke: true },
-    { d: "M 12 16.01 L 12 16", stroke: true },
-  ],
-  alert: [
-    { d: "M 12 3 L 24.73 3 L 24.73 15.73 L 12 15.73 L 12 3 Z", stroke: true },
-    { d: "M 12 12.99 L 12 7.99", stroke: true },
-    { d: "M 12 15.99 L 12 15.99", stroke: true },
-  ],
-  check: [
-    { d: "M 17 7 L 10.45 16.74 L 6 12.2", stroke: true },
-  ],
-};
-
-const Icon = ({ name, color = "#211E22", size = 24, strokeWidth = 1.5 }) => {
-  const paths = ICON_PATHS[name];
-  if (!paths) return null;
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      {paths.map((p, i) => (
-        <path
-          key={i}
-          d={p.d}
-          stroke={p.stroke ? color : "none"}
-          fill={p.fill ? color : "none"}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      ))}
-    </svg>
-  );
-};
-
-// ─── SHARED UTILITIES ───
-const DragIndicator = () => (
-  <div style={{ display: "flex", justifyContent: "center", padding: "10px 0" }}>
-    <div style={{ width: 40, height: 4, borderRadius: 4, background: tokens.color.border.base }} />
-  </div>
-);
-
-const Divider = ({ color = tokens.color.border.base }) => (
-  <div style={{ width: "100%", height: 1, background: color }} />
-);
-
 // ─────────────────────────────────────────────────────────────────────────────
 // BOTTOM SHEET
 // ─────────────────────────────────────────────────────────────────────────────
@@ -3137,83 +3148,7 @@ LoadingComponent.COMPONENT_SPEC = {
   ],
 };
 
-export { Icon, DragIndicator, Divider };
-
 // ========== From primitives-batch-5-components.jsx ==========
-
-// Font: Sofia Pro primary, Poppins fallback
-
-// ─── DESIGN TOKENS ───
-
-// ─── ICON LIBRARY ───
-const ICONS = {
-  arrowCTALeftIOS: { paths: [{ d: "M 14 17 L 9 12 L 14 7", stroke: true }] },
-  arrowCTALeftAndroidAndWeb: { paths: [{ d: "M 11 18 L 5 12 L 11 6", stroke: true }, { d: "M 5 12 L 19 12", stroke: true }] },
-  cart: { paths: [
-    { d: "M 7.5 13 L 5.45 3 L 3 3", stroke: true },
-    { d: "M 19.02 17.96 L 5.09 17.96 L 7.5 13.04 L 19.02 13.04 L 21 5.04 L 6.45 5.04", stroke: true },
-    { d: "M 8.5 20 C 8.5 20.28 8.28 20.5 8 20.5 C 7.72 20.5 7.5 20.28 7.5 20 C 7.5 19.72 7.72 19.5 8 19.5 C 8.28 19.5 8.5 19.72 8.5 20 Z", fill: true, stroke: true },
-    { d: "M 16.5 20 C 16.5 20.28 16.28 20.5 16 20.5 C 15.72 20.5 15.5 20.28 15.5 20 C 15.5 19.72 15.72 19.5 16 19.5 C 16.28 19.5 16.5 19.72 16.5 20 Z", fill: true, stroke: true },
-  ]},
-  notification: { paths: [
-    { d: "M 20 19 C 19.12 19 18.4 16.34 18.4 15.48 L 18.4 11.2 C 18.4 7.78 15.53 5 12 5 C 8.47 5 5.6 7.78 5.6 11.2 L 5.6 15.48 C 5.6 16.34 4.88 19 4 19 L 20 19 Z", stroke: true },
-    { d: "M 12 3 L 12 4.5", stroke: true },
-  ]},
-  search: { paths: [
-    { d: "M 15 10 C 15 12.76 12.76 15 10 15 C 7.24 15 5 12.76 5 10 C 5 7.24 7.24 5 10 5 C 12.76 5 15 7.24 15 10 Z", stroke: true },
-    { d: "M 13.54 13.53 L 18.4 18.39", stroke: true },
-  ]},
-  heartUnfilled: { paths: [
-    { d: "M 11.94 20 C 11.81 20 11.69 19.95 11.6 19.86 L 4.21 12.2 C 3.42 11.27 3 10.12 3 8.95 C 3 6.22 5.16 4 7.83 4 C 9.54 4 11.09 4.93 11.94 6.4 C 12.8 4.93 14.35 4 16.05 4 C 18.71 4 20.88 6.22 20.88 8.95 C 20.88 10.12 20.46 11.27 19.69 12.17 L 12.28 19.85 C 12.19 19.95 12 20 11.94 20 Z", stroke: true },
-  ]},
-  account: { paths: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 15 10 C 15 11.66 13.66 13 12 13 C 10.34 13 9 11.66 9 10 C 9 8.34 10.34 7 12 7 C 13.66 7 15 8.34 15 10 Z", stroke: true },
-    { d: "M 6.77 18.98 L 6.77 16.88 C 6.77 14.75 8.5 13.02 10.63 13.02 L 13.37 13.02 C 15.5 13.02 17.23 14.75 17.23 16.88 L 17.23 18.98", stroke: true },
-  ]},
-  share: { paths: [
-    { d: "M 21 11.88 L 10.89 4 L 12.9 9.44 C 7.51 9.56 3.17 13.95 3 19.42 C 4.63 15.95 8.1 13.55 12.13 13.55 C 12.48 13.55 12.81 13.59 13.15 13.63 L 10.89 19.75 L 21 11.88 Z", stroke: true },
-  ]},
-  more: { paths: [
-    { d: "M 7.25 12 C 7.25 12.69 6.69 13.25 6 13.25 C 5.31 13.25 4.75 12.69 4.75 12 C 4.75 11.31 5.31 10.75 6 10.75 C 6.69 10.75 7.25 11.31 7.25 12 Z", fill: true },
-    { d: "M 13.25 12 C 13.25 12.69 12.69 13.25 12 13.25 C 11.31 13.25 10.75 12.69 10.75 12 C 10.75 11.31 11.31 10.75 12 10.75 C 12.69 10.75 13.25 11.31 13.25 12 Z", fill: true },
-    { d: "M 19.25 12 C 19.25 12.69 18.69 13.25 18 13.25 C 17.31 13.25 16.75 12.69 16.75 12 C 16.75 11.31 17.31 10.75 18 10.75 C 18.69 10.75 19.25 11.31 19.25 12 Z", fill: true },
-  ]},
-  dragHandle: { paths: [
-    { d: "M 9.25 6 C 9.25 6.69 8.69 7.25 8 7.25 C 7.31 7.25 6.75 6.69 6.75 6 C 6.75 5.31 7.31 4.75 8 4.75 C 8.69 4.75 9.25 5.31 9.25 6 Z", fill: true },
-    { d: "M 17.25 6 C 17.25 6.69 16.69 7.25 16 7.25 C 15.31 7.25 14.75 6.69 14.75 6 C 14.75 5.31 15.31 4.75 16 4.75 C 16.69 4.75 17.25 5.31 17.25 6 Z", fill: true },
-    { d: "M 9.25 12 C 9.25 12.69 8.69 13.25 8 13.25 C 7.31 13.25 6.75 12.69 6.75 12 C 6.75 11.31 7.31 10.75 8 10.75 C 8.69 10.75 9.25 11.31 9.25 12 Z", fill: true },
-    { d: "M 17.25 12 C 17.25 12.69 16.69 13.25 16 13.25 C 15.31 13.25 14.75 12.69 14.75 12 C 14.75 11.31 15.31 10.75 16 10.75 C 16.69 10.75 17.25 11.31 17.25 12 Z", fill: true },
-    { d: "M 9.25 18 C 9.25 18.69 8.69 19.25 8 19.25 C 7.31 19.25 6.75 18.69 6.75 18 C 6.75 17.31 7.31 16.75 8 16.75 C 8.69 16.75 9.25 17.31 9.25 18 Z", fill: true },
-    { d: "M 17.25 18 C 17.25 18.69 16.69 19.25 16 19.25 C 15.31 19.25 14.75 18.69 14.75 18 C 14.75 17.31 15.31 16.75 16 16.75 C 16.69 16.75 17.25 17.31 17.25 18 Z", fill: true },
-  ]},
-  chevronDown: { paths: [{ d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true }] },
-  camera: { paths: [
-    { d: "M 21 18 C 21 18.55 20.55 19 20 19 L 4 19 C 3.45 19 3 18.55 3 18 L 3 8 C 3 7.45 3.45 7 4 7 L 7 7 L 9 5 L 15 5 L 17 7 L 20 7 C 20.55 7 21 7.45 21 8 L 21 18 Z", stroke: true },
-    { d: "M 15 13 C 15 14.66 13.66 16 12 16 C 10.34 16 9 14.66 9 13 C 9 11.34 10.34 10 12 10 C 13.66 10 15 11.34 15 13 Z", stroke: true },
-  ]},
-  upload: { paths: [
-    { d: "M 12 16 L 12 4", stroke: true },
-    { d: "M 7 8 L 12 3 L 17 8", stroke: true },
-    { d: "M 20 16 L 20 20 L 4 20 L 4 16", stroke: true },
-  ]},
-};
-
-function Icon({ name, size = 24, color = "currentColor", strokeWidth = 1.5 }) {
-  const icon = ICONS[name];
-  if (!icon) return <div style={{ width: size, height: size }} />;
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {icon.paths.map((p, i) => (
-        <path key={i} d={p.d}
-          fill={p.fill ? color : "none"}
-          stroke={p.stroke ? color : "none"}
-          strokeWidth={p.stroke ? strokeWidth : 0}
-          strokeLinecap="round" strokeLinejoin="round" />
-      ))}
-    </svg>
-  );
-}
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TOP NAVIGATION ICON BUTTON

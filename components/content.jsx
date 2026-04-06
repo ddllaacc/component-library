@@ -631,51 +631,6 @@ export { tokens, Icon, TextHeading, TextBody, TextAction, ImagePlaceholder };
 
 // Deeply hierarchical composition: ListingPricing > PricingGroup > variations + overlays
 
-// Load Poppins (Sofia Pro fallback for prototyping)
-const fl = document.createElement("link");
-fl.href = "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
-fl.rel = "stylesheet";
-if (!document.querySelector('link[href*="Poppins"]')) document.head.appendChild(fl);
-
-// === ICON PATH DATA (subset from homebase-icons.js) ===
-const ICON_PATHS = {
-  information: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 12 11.54 L 12 15.54", stroke: true },
-    { d: "M 12 8.5 L 12 8.5", stroke: true },
-  ],
-  tag: [
-    { d: "M 11.77 4.22 L 4.23 4 L 4 11.54 L 12.2 20.24 L 19.96 12.93 L 11.77 4.22 Z", stroke: true },
-    { d: "M 9.48 9.23 C 9.48 9.51 9.26 9.73 8.98 9.73 C 8.7 9.73 8.48 9.51 8.48 9.23 C 8.48 8.95 8.7 8.73 8.98 8.73 C 9.26 8.73 9.48 8.95 9.48 9.23 Z", fill: true, stroke: true },
-  ],
-  timer: [
-    { d: "M 11.5 8 L 11.5 12.5 L 16 12.5", stroke: true },
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-  ],
-  alert: [
-    { d: "M 12 3 L 21.5 19 L 2.5 19 Z", stroke: true },
-    { d: "M 12 12.99 L 12 7.99", stroke: true },
-    { d: "M 12 15.99 L 12 15.99", stroke: true },
-  ],
-  chevronDown: [
-    { d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true },
-  ],
-};
-
-const Icon2 = ({ name, color = "#211E22", size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    {(ICON_PATHS[name] || []).map((p, i) => (
-      <path key={i} d={p.d}
-        stroke={p.stroke ? color : undefined}
-        fill={p.fill ? color : "none"}
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-      />
-    ))}
-  </svg>
-);
-
-// === DESIGN TOKENS ===
-
 // ========================
 // MOLECULE: Pro Icon
 // ========================
@@ -1467,61 +1422,6 @@ CONDITIONAL RENDERING LOGIC:
 // - Banner
 // - AddToCartButton
 // - InventoryWidget
-
-// Load Poppins (Sofia Pro fallback for prototyping)
-
-// ─── Design Tokens ───────────────────────────────────────────────────────────
-
-// ─── Icon SVG Paths (from homebase-icons.js) ─────────────────────────────────
-const ICON_PATHS = {
-  check: [{ d: "M 17 7 L 10.45 16.74 L 6 12.2", stroke: true }],
-  chevronDown: [{ d: "M 17 10.5 L 12 15.5 L 7 10.5", stroke: true }],
-  chevronUp: [{ d: "M 7.03 13.5 L 12.03 8.5 L 17.03 13.5", stroke: true }],
-  information: [
-    { d: "M 21 12 C 21 16.97 16.97 21 12 21 C 7.03 21 3 16.97 3 12 C 3 7.03 7.03 3 12 3 C 16.97 3 21 7.03 21 12 Z", stroke: true },
-    { d: "M 12 11.54 L 12 15.54", stroke: true },
-    { d: "M 12 8.5 L 12 8.5", stroke: true },
-  ],
-  creditCard: [
-    { d: "M 4 6 L 20 6 C 20.55 6 21 6.45 21 7 L 21 17 C 21 17.55 20.55 18 20 18 L 4 18 C 3.45 18 3 17.55 3 17 L 3 7 C 3 6.45 3.45 6 4 6 Z", stroke: true },
-    { d: "M 3 10.37 L 21 10.37", stroke: true },
-  ],
-  cart: [
-    { d: "M 7.5 13 L 5.45 3 L 3 3", stroke: true },
-    { d: "M 19.02 17.96 L 5.09 17.96 L 7.5 13.04 L 19.02 13.04 L 21 5.04 L 6.45 5.04", stroke: true },
-    { d: "M 8.5 20 C 8.5 20.28 8.28 20.5 8 20.5 C 7.72 20.5 7.5 20.28 7.5 20 C 7.5 19.72 7.72 19.5 8 19.5 C 8.28 19.5 8.5 19.72 8.5 20 Z", fill: true, stroke: true },
-    { d: "M 16.5 20 C 16.5 20.28 16.28 20.5 16 20.5 C 15.72 20.5 15.5 20.28 15.5 20 C 15.5 19.72 15.72 19.5 16 19.5 C 16.28 19.5 16.5 19.72 16.5 20 Z", fill: true, stroke: true },
-  ],
-  tag: [
-    { d: "M 11.77 4.22 L 4.23 4 L 4 11.54 L 12.2 20.24 L 19.96 12.93 L 11.77 4.22 Z", stroke: true },
-    { d: "M 9.48 9.23 C 9.48 9.51 9.26 9.73 8.98 9.73 C 8.7 9.73 8.48 9.51 8.48 9.23 C 8.48 8.95 8.7 8.73 8.98 8.73 C 9.26 8.73 9.48 8.95 9.48 9.23 Z", fill: true, stroke: true },
-  ],
-};
-
-function Icon({ name, size = 24, color = T.color.label.base, style: extraStyle }) {
-  const paths = ICON_PATHS[name];
-  if (!paths) return null;
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={extraStyle}>
-      {paths.map((p, i) => (
-        <path key={i} d={p.d}
-          stroke={p.stroke ? color : "none"}
-          strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-          fill={p.fill ? color : "none"} />
-      ))}
-    </svg>
-  );
-}
-
-// Wayfair Pinwheel Loading Mark (for AddToCartButton)
-const WayfairPinwheel = ({ color = "#FFFFFF", size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 20 20" fill="none" style={{ animation: "spin 1.2s ease-in-out infinite" }}>
-    <path d="M10 2C10 2 12.5 5.5 10 10C7.5 5.5 10 2 10 2Z" fill={color} opacity="0.9"/>
-    <path d="M18 10C18 10 14.5 12.5 10 10C14.5 7.5 18 10 18 10Z" fill={color} opacity="0.7"/>
-    <path d="M10 18C10 18 7.5 14.5 10 10C12.5 14.5 10 18 10 18Z" fill={color} opacity="0.5"/>
-    <path d="M2 10C2 10 5.5 7.5 10 10C5.5 12.5 2 10 2 10Z" fill={color} opacity="0.3"/>
-  </svg>
-);
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // COMPONENT_SPEC: CustomBadge
@@ -2428,18 +2328,6 @@ export const INVENTORY_WIDGET_SPEC = {
 // Add this to your global styles or inject it:
 // @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-export default {
-  CustomBadge,
-  SpecialPromotionalOfferType,
-  SpecialOffers,
-  FinancingDivider,
-  CreditCardIllustration,
-  FinancingMessage,
-  Banner,
-  AddToCartButton,
-  InventoryWidget,
-};
-
 // ========== From molecules-batch-8-components.jsx ==========
 
 // ═══════════════════════════════════════════════════════════════════
@@ -2447,10 +2335,6 @@ export default {
 // Reviews: Review Card, Reviews Header
 // Homescreen: Free Shipping Eyebrow Banner, In Your Cart
 // ═══════════════════════════════════════════════════════════════════
-
-// Load Poppins (Sofia Pro fallback for prototyping)
-  return <div style={{ display: "flex", gap, alignItems: "center", paddingBottom: 2 }}>{stars}</div>;
-};
 
 const Button2 = ({ variation = "primary", size = "default", label = "Label", condensed = false }) => {
   const h = condensed ? 32 : size === "condensed" ? 40 : 48;
@@ -2902,17 +2786,3 @@ export function InYourCart({ itemCount = "1-2" }) {
 // ═══════════════════════════════════════════════════════════════════
 // EXPORTS
 // ═══════════════════════════════════════════════════════════════════
-
-export default {
-  ContactInfo,
-  ListingTitle,
-  TableListRow,
-  TableList,
-  BaseVizcon,
-  Vizcon,
-  ReviewCard,
-  ReviewsHeader,
-  FreeShippingEyebrowBanner,
-  InYourCartContent,
-  InYourCart,
-};
