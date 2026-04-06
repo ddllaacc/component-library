@@ -1,8 +1,15 @@
 # Wayfair iOS Component Library — Claude Code Project Rules
 
-## What This Project Is
+## How to Build a Screen (Follow This Exactly)
 
-A complete, validated component code library and screen template system for the Wayfair iOS app. Use this library to assemble faithful app screens from documented components, or to create new components that follow Homebase styling and primitives.
+1. **Read this entire file before doing anything.**
+2. **Read `screen-templates.md`** and identify the target screen. If the user described a screen instead of naming one, find the closest match and confirm.
+3. **Check the domain routing table below.** Load only `components/tokens.js`, `components/primitives.jsx`, and the domain files listed for that screen type.
+4. **Build the screen using only components from those files.** Every molecule and primitive you use must come from the library. Do not create a component from scratch if one already exists.
+5. **If you need a component that doesn't exist**, build it using tokens from `tokens.js` and primitives from `primitives.jsx`. Follow the format in `batch-1-component-library.jsx`. Include a `COMPONENT_SPEC` object.
+6. **If a screen template contradicts `component-contract.md`**, stop and flag the deviation. Do not silently improvise.
+
+Do not skip steps. Do not load all files at once. Do not generate a screen without first confirming which components you'll use.
 
 ---
 
@@ -10,126 +17,89 @@ A complete, validated component code library and screen template system for the 
 
 ```
 component-library/
-  components/          # The working library — load from here
-    tokens.js          # Colors, spacing, typography, radius, font loader, icon constants
-    primitives.jsx     # All Homebase primitives (Button, Accordion, Badge, etc.)
-    listing.jsx        # Listing cards, collections, pricing components
-    cart.jsx           # Basket, checkout, order summary, payment, donations
-    pdp.jsx            # Shipping, visual configuration, reviews, table list
-    content.jsx        # Collection, editorial, testimonial, FAQ
-    feedback.jsx       # Promotional overlays, financing, special offers
-    index.js           # Re-exports from all domain files + FULL_MANIFEST
-    aliases.js         # Name aliases bridging contract names to implementation names
-  component-contract.md          # Master spec: tokens, primitives, molecules, composition rules
-  screen-templates.md            # 30 app screen templates extracted from Figma
-  homebase-icons.js              # 116 system icons as SVG path data constants
-  batch-1-component-library.jsx  # Format reference for clean component structure
-  component-library-maintenance-playbook.md  # How to add/update/remove components
+  components/           ← The working library (load from here)
+    tokens.js           ← Colors, spacing, typography, radius, font loader, icon constants
+    primitives.jsx      ← All Homebase primitives (atoms)
+    listing.jsx         ← Listing cards, collections, pricing
+    cart.jsx            ← Basket, checkout, order summary, payment, donations
+    pdp.jsx             ← Shipping, vizcon, reviews, table list
+    content.jsx         ← Collection, editorial, testimonial, FAQ
+    feedback.jsx        ← Promotional overlays, financing, offers
+    index.js            ← Re-exports + FULL_MANIFEST
+    aliases.js          ← Name mappings for backward compatibility
+  component-contract.md ← Master spec: tokens, primitives, molecules, composition rules
+  screen-templates.md   ← 30 app screen templates with layout and component references
+  homebase-icons.js     ← 116 system icons as SVG path data constants
+  batch-1-component-library.jsx ← Format reference for clean component structure
+  component-library-maintenance-playbook.md ← How to add/update/remove components
 ```
 
 ---
 
-## How to Build a Screen
+## Domain Routing
 
-### 1. Identify the screen type
+Always load `components/tokens.js` and `components/primitives.jsx`. Then add domain files based on screen type:
 
-Check `screen-templates.md` for a matching template. Templates document the component stack, layout structure, and data expectations for each screen.
-
-### 2. Load the right domain files
-
-Every screen needs `tokens.js` and `primitives.jsx`. Then load domain files based on surface:
-
-| Screen type | Additional domain files |
+| Screen type | Also load |
 |---|---|
-| Home, Browse, Discovery | `listing.jsx`, `content.jsx`, `feedback.jsx` |
-| PDP | `pdp.jsx`, `listing.jsx`, `feedback.jsx` |
-| Cart, Checkout | `cart.jsx`, `feedback.jsx` |
-| Search, PLP | `listing.jsx` |
-| Editorial, Collections | `content.jsx` |
+| Home, Browse, PLP, Search, Discovery | `listing.jsx`, `content.jsx`, `feedback.jsx` |
+| PDP | `pdp.jsx`, `feedback.jsx` |
+| Cart, Checkout | `cart.jsx` |
+| Editorial, Collections, Events | `content.jsx` |
+| Promotional overlays, Financing | `feedback.jsx` |
 
-When in doubt, check `index.js` for the full export manifest.
-
-### 3. Compose the screen
-
-Assemble using documented components first. Reference `component-contract.md` for detailed specs, prop definitions, and composition rules.
+When a screen spans domains, load all relevant files. When in doubt, check `index.js` for the full manifest.
 
 ---
 
-## Mandatory Rules
+## Styling Rules
 
-### Use documented components first
-Always check the library before creating something new. If a component exists, use it. If a close variant exists, extend it through props rather than duplicating.
+### Typography
+- **Primary font**: Poppins (load via Google Fonts using the `loadFonts()` helper in `tokens.js`)
+- **Fallback font**: Sofia Pro
+- Font sizes, weights, and line heights are defined in `tokens.js` typography tokens
 
-### Derive new components from tokens
-When you need a component that doesn't exist in the library, build it using values from `tokens.js`. Never use magic numbers for colors, spacing, typography, or radius. Every value traces back to a token.
-
-### Flag deviations
-If a screen template calls for something that contradicts the component contract, or if you need to deviate from documented specs, flag it with a comment: `// DEVIATION: [reason]`
-
-### Font rules
-- **Primary**: Poppins (loaded via dynamically injected Google Fonts link tag)
-- **Fallback**: Sofia Pro
-- Use the `loadFonts()` utility from `tokens.js`
-- Reference font weights from `TYPOGRAPHY` tokens, never hardcode
-
-### Icon rules
+### Icons
 - All icons are inline SVG path data defined as constants in `homebase-icons.js`
-- Import icons as named constants, never as file imports
+- Import icons as constants, never as external files
 - 5 component-specific hardcoded SVGs are acceptable (documented in validation)
 
-### Styling rules
-- All styling uses token values from `tokens.js`
-- No hex colors, pixel values, or font sizes outside of what tokens define
-- `COLORS`, `SPACING`, `TYPOGRAPHY`, `RADIUS` are the four token groups
+### Colors and Spacing
+- Use only token values from `tokens.js`
+- No magic numbers for colors, spacing, padding, margin, or border-radius
+- Wayfair purple: `tokens.colors.primary.purple` (not a hex literal)
 
 ### Accessibility
 - WCAG AA contrast ratios: 4.5:1 for normal text, 3:1 for large text
-- Dark-on-dark and low-contrast muted text are recurring issues — actively verify contrast when setting text colors against backgrounds
-- Every interactive element needs a clear tap target and accessible label
-
-### Component structure
-- Molecules document their primitive composition in `COMPONENT_SPEC.primitives`
-- Follow the clean component format shown in `batch-1-component-library.jsx` (lines 1-149)
-- Every component exports a `COMPONENT_SPEC` object alongside the component itself
+- Dark-on-dark and low-contrast muted text are recurring issues — verify contrast on every text element
+- All interactive elements need visible focus states
 
 ---
 
-## Component Contract Quick Reference
+## Composition Model
 
-The `component-contract.md` file is the source of truth for:
-- **Token definitions**: exact values for all colors, spacing, typography, and radius tokens
-- **Primitive specs**: props, variants, states, and usage rules for every Homebase primitive
-- **Molecule specs**: composition from primitives, prop interfaces, and domain context
-- **Composition rules**: how primitives combine into molecules, which primitives are allowed in which contexts
+```
+Tokens → Primitives (atoms) → Molecules → Screens
+```
 
-When building or modifying a component, always cross-reference the contract.
+- **Tokens** define raw values (colors, spacing, type scale, radius)
+- **Primitives** are the smallest reusable units (Button, Badge, Image, Accordion, etc.)
+- **Molecules** compose primitives into functional groups (ListingCard, ProductReview, CartItem, etc.)
+- **Screens** arrange molecules into full app views using layout rules from screen templates
 
----
-
-## Screen Templates Quick Reference
-
-The `screen-templates.md` file documents 30 app screens organized by surface:
-- **Home**: homepage modules, personalization blocks
-- **Browse/PLP**: keyword search, category pages, hot deals
-- **Discover**: events, editorial, collections
-- **PDP**: product detail + sub-screens (reviews, shipping, vizcon)
-- **Cart/Checkout**: basket, member/non-member checkout flows, payment sections
-- **Sheets/Onboarding**: bottom sheets, first-run flows
-
-Each template specifies the component stack from top to bottom, expected data inputs, and layout behavior.
+Molecules document their primitive composition in `COMPONENT_SPEC.primitives`. Screens reference molecules by name.
 
 ---
 
-## Adding New Components
+## What Not To Do
 
-Follow the process in `component-library-maintenance-playbook.md`. In short:
-
-1. Define the spec following the contract format
-2. Build the component using tokens and primitives
-3. Add `COMPONENT_SPEC` with primitives list
-4. Place in the appropriate domain file
-5. Export from `index.js`
-6. Validate contrast and token usage
+- Do not load all domain files at once — use the routing table
+- Do not generate components from scratch without checking the library first
+- Do not use `import` statements for icons — use the constants from `homebase-icons.js`
+- Do not hardcode hex colors, pixel values for spacing, or font sizes
+- Do not create a component that duplicates one in the contract under a different name
+- Do not guess at component behavior — check `component-contract.md` for the documented spec
+- Do not modify library files in `components/` during screen assembly — those are stable. If a component needs updating, follow `component-library-maintenance-playbook.md`
 
 ---
 
