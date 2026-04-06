@@ -1,0 +1,24 @@
+Read these files in order:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx lines 1-149 (format reference)
+3. handoff-package/homebase-icons.js
+4. The .jsx file in primitives/primitives-batch-3/
+5. The .md file in primitives/primitives-batch-3/
+
+Extract each component into clean, importable format. Same rules: standalone functional components, shared tokens, inlined icons, COMPONENT_SPEC, no demo scaffolding.
+
+Likely icon needs: search, dismiss, increase, decrease, check, chevronDown.
+
+Components to extract:
+- NumericStepper (including base minus/value/plus sub-components if they're separate renderable units)
+- SearchInput (including base background and cursor sub-components)
+- Select (SingleSelect and MultiSelect — match however the demo artifact implemented it, either separate components or a single component with a mode prop)
+- Selectable (including base sub-component)
+- TextInput
+- Pill (including base sub-component)
+
+Input components must have interactive states fully represented (focus, error, disabled, filled, empty). Document controlled vs uncontrolled patterns in SPEC.notes.
+
+Write to output/:
+1. output/primitives-batch-3-components.jsx
+2. output/primitives-batch-3-manifest.md

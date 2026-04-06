@@ -1,0 +1,44 @@
+Read these files in order:
+1. component-contract.md (the master reference for all tokens, primitives, and composition rules)
+2. handoff-package/button-component-library.jsx lines 1-149 (the format reference — this is what a clean component looks like. Everything from line 150 onward is demo scaffolding that gets stripped)
+3. handoff-package/homebase-icons.js (icon path data library)
+4. The .jsx file in primitives/primitives-batch-1/ (the demo artifact to extract from)
+5. The .md file in primitives/primitives-batch-1/ (the specs doc for this batch)
+
+Your job: extract each component from the demo artifact (file 4) into a clean, importable format matching the pattern in button-component-library.jsx lines 1-149.
+
+For each component, produce:
+1. A standalone React functional component with destructured props and sensible defaults
+2. All styling via a shared tokens object at the top of the file (token names and values from component-contract.md Part 1)
+3. Inlined icon path data as constants above any component that uses icons (exact paths from homebase-icons.js)
+4. A COMPONENT_SPEC object after each component:
+   ComponentName.SPEC = {
+     variants: { prop: [values] },
+     states: [list],
+     slots: { slotName: "description" },
+     tokens: ["list of token paths used"],
+     notes: "behavioral notes"
+   };
+5. No demo state, no variation grids, no library navigation, no Section/Grid/Card/Label wrappers
+
+Components to extract:
+- Chip
+- Flag
+- ReviewStars (including the base Star sub-component)
+- Infobadge
+- TextHeading
+- TextBody
+- FavoriteButton
+
+Include the Poppins font loader at the top (the document.createElement pattern from the existing artifacts).
+
+At the end of the file, add a MANIFEST:
+export const MANIFEST = {
+  Chip: { props: [...], category: "display" },
+  Flag: { props: [...], category: "display" },
+  // etc
+};
+
+Write TWO files to output/:
+1. output/primitives-batch-1-components.jsx (the clean components)
+2. output/primitives-batch-1-manifest.md (each component, its props with types/defaults, one-line description)

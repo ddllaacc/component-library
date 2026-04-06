@@ -1,0 +1,41 @@
+Read these files in order:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx lines 1-149 (format reference)
+3. handoff-package/homebase-icons.js
+4. The .jsx file in core-components/core-components-batch-1/
+5. The .md file in core-components/core-components-batch-1/
+
+Extract each component into clean, importable format. Same base rules: standalone functional components, shared tokens, inlined icons, COMPONENT_SPEC, no demo scaffolding.
+
+CRITICAL DIFFERENCE FROM PRIMITIVES: These are molecules composed of Homebase primitives. Every COMPONENT_SPEC must include a primitives field:
+
+ComponentName.SPEC = {
+  variants: { ... },
+  states: [...],
+  slots: { ... },
+  tokens: [...],
+  primitives: {
+    TextHeading: { size: "sm", weight: "bold", note: "Section title" },
+    FavoriteButton: { size: "md", note: "Top-right of image card" },
+  },
+  notes: "..."
+};
+
+Components to extract:
+- CollectionHeading
+- ResponsiveImageCard
+- CompactImageCard
+- CollectionCarousel
+- CollectionGrid
+- Collection (composed root)
+- CollectionCallout
+- EditorialMedia
+- EditorialText
+- Editorial (composed root)
+- CustomerPhotosCarousel
+- Testimonial
+- TestimonialList
+
+Write to output/:
+1. output/molecules-batch-1-components.jsx
+2. output/molecules-batch-1-manifest.md

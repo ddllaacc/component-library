@@ -1,0 +1,45 @@
+Read these files:
+1. component-contract.md
+2. handoff-package/homebase-icons.js
+3. All 8 library files in output/components/ (tokens.js, primitives.jsx, listing.jsx, cart.jsx, pdp.jsx, content.jsx, feedback.jsx, index.js)
+4. output/components/library-merge-report.md
+
+Validate that the library faithfully implements everything in the contract and that the contract accurately describes everything in the library.
+
+Run these checks:
+
+1. COVERAGE CHECK
+   - List every component in component-contract.md (both primitives and molecules sections)
+   - For each, confirm it exists in the library files as a named export
+   - For each component in the library, confirm it exists in the contract
+   - Output: coverage matrix with pass/fail
+
+2. PROPS CHECK
+   - For each component, compare the props in the COMPONENT_SPEC against the contract's documented variants/states
+   - Flag any prop in the code not in the contract
+   - Flag any variant/state in the contract not in the code
+   - Output: props discrepancy list
+
+3. TOKEN CHECK
+   - Verify every token value in tokens.js matches values in component-contract.md Part 1
+   - Flag any magic numbers in component files (hardcoded colors, sizes, spacing that should be tokens)
+   - Output: token discrepancy list
+
+4. COMPOSITION CHECK (molecules only)
+   - For each molecule, verify COMPONENT_SPEC.primitives matches what the contract says
+   - Flag any molecule using a primitive not documented in its SPEC
+   - Flag any SPEC claiming a primitive the code doesn't use
+   - Output: composition discrepancy list
+
+5. ICON CHECK
+   - Verify every icon referenced in components uses path data from homebase-icons.js
+   - Flag any component drawing its own SVG paths instead of using the icon library
+   - Output: icon discrepancy list
+
+Write to output/components/:
+1. output/components/validation-report.md — full report with all checks
+2. output/components/validation-fixes.md — prioritized fix list:
+   - P0: Missing components, wrong token values, broken composition
+   - P1: Missing states/variants, undocumented props
+   - P2: Naming inconsistencies, documentation gaps, style nits
+3. If there are P0 issues, also write corrected versions of the affected library files with fixes applied

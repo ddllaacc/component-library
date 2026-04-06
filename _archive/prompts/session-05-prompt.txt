@@ -1,0 +1,32 @@
+Read these files in order:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx lines 1-149 (format reference)
+3. handoff-package/homebase-icons.js
+4. The .jsx file in primitives/primitives-batch-5/
+5. The .md file in primitives/primitives-batch-5/
+
+Extract each component into clean, importable format. Same rules: standalone functional components, shared tokens, inlined icons, COMPONENT_SPEC, no demo scaffolding.
+
+Likely icon needs: arrowCTALeftIOS, arrowCTALeftAndroidAndWeb, chevronDown, search, cart, heartUnfilled, account, notification, share, more, dragHandle.
+
+Components to extract:
+- TopNavigationIconButton
+- TopNavigationBar
+- BottomNavigation (iOS26 variant)
+- NavigationIcons
+- TabBarButton (with text variant and search separated variant)
+- StatusBar (iOS26)
+- TopButtons (iOS26)
+- TopToolbar (iOS26)
+- Divider
+- DragIndicator
+- NotificationBadge
+- Strikethrough
+- TextAction (link)
+- TextReveal
+
+For iOS26 navigation components, add a platform or variant note in SPEC distinguishing them from non-iOS26 equivalents.
+
+Write to output/:
+1. output/primitives-batch-5-components.jsx
+2. output/primitives-batch-5-manifest.md

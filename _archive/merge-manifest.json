@@ -1,0 +1,72 @@
+{
+  "total": 25,
+  "primitives": [
+    "FavoriteButton",
+    "Divider",
+    "DragIndicator",
+    "NotificationBadge",
+    "Button"
+  ],
+  "domains": {
+    "listing": [
+      "ListingTitle"
+    ],
+    "cart": [
+      "AddToCartButton",
+      "CardRow"
+    ],
+    "pdp": [
+      "PricingMessage",
+      "PricingPrefix",
+      "PricingSuffix",
+      "PricingVariationPDP",
+      "PricingVariationSecondary",
+      "BrandNewPrice",
+      "OpenBoxPrice",
+      "VatPricingMessage",
+      "ValueProp",
+      "FAQ",
+      "FAQList"
+    ],
+    "content": [
+      "BaseVizcon",
+      "ProIcon",
+      "CreditCardIllustration"
+    ],
+    "feedback": [
+      "FlashDealEventTimerBadge",
+      "FlashDealPercentageOff",
+      "PromoMessage"
+    ]
+  },
+  "icons": [
+    "ICON_HEART_PATH"
+  ],
+  "all_components": [
+    "FavoriteButton",
+    "ListingTitle",
+    "BaseVizcon",
+    "Divider",
+    "DragIndicator",
+    "NotificationBadge",
+    "CreditCardIllustration",
+    "AddToCartButton",
+    "ProIcon",
+    "PricingPrefix",
+    "PricingSuffix",
+    "PricingVariationPDP",
+    "PricingVariationSecondary",
+    "PromoMessage",
+    "FlashDealPercentageOff",
+    "FlashDealEventTimerBadge",
+    "VatPricingMessage",
+    "PricingMessage",
+    "OpenBoxPrice",
+    "BrandNewPrice",
+    "CardRow",
+    "ValueProp",
+    "FAQ",
+    "FAQList",
+    "Button"
+  ]
+}

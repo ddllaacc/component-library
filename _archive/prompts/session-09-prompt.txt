@@ -1,0 +1,34 @@
+Read these files in order:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx lines 1-149 (format reference)
+3. handoff-package/homebase-icons.js
+4. The .jsx file in core-components/core-components-batch-4/
+5. The .md file in core-components/core-components-batch-4/
+
+Extract each component into clean, importable format. Molecules rules: include primitives field in every COMPONENT_SPEC.
+
+The pricing system is deeply hierarchical. The composition tree matters more here than anywhere else.
+
+Components to extract:
+- PricingVariationListingCard
+- PricingVariationPDP
+- PricingPrefix
+- PricingSuffix
+- PricingVariationPrevious
+- PricingVariationSecondary
+- PricingGroup (composes the above)
+- PromoMessage
+- FlashDealPercentageOff
+- FlashDealEventTimerBadge
+- ProIcon
+- VatPricingMessage
+- PricingMessage
+- OpenBoxPrice
+- BrandNewPrice
+- ListingPricing (root — composes PricingGroup + all promotional sub-components)
+
+Document the full composition tree in ListingPricing.SPEC.notes: which sub-components are mutually exclusive, which can stack, and the rendering order. Note Listing Card vs PDP context differences.
+
+Write to output/:
+1. output/molecules-batch-4-components.jsx
+2. output/molecules-batch-4-manifest.md

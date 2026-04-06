@@ -1,0 +1,33 @@
+Read these files in order:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx lines 1-149 (format reference)
+3. handoff-package/homebase-icons.js
+4. The .jsx file in core-components/core-components-batch-6/
+5. The .md file in core-components/core-components-batch-6/
+
+Extract each component into clean, importable format. Molecules rules: include primitives field in every COMPONENT_SPEC.
+
+Basket Pricing is a parallel system to Listing Pricing. Document structural similarities and differences in SPEC.notes.
+
+Components to extract:
+- BasketCurrency
+- BasketStrikethroughPrice
+- BasketPricePerItem
+- BasketCustomerPrice
+- BasketPromoCode
+- BasketPromoBadge
+- BasketBulkSavingsBadge
+- BasketFlashDeals
+- BasketQuoteDiscount
+- BasketEmployeeDiscount
+- BasketPricing (composed root of the above)
+- BasketCardSubtitle
+- BasketCard
+- SavedBasketCard
+- OrderSummary
+
+For BasketCard, document the full slot composition: image, title, subtitle, pricing, numeric stepper, reviews, action buttons. Note which slots are shared with SavedBasketCard and which differ.
+
+Write to output/:
+1. output/molecules-batch-6-components.jsx
+2. output/molecules-batch-6-manifest.md

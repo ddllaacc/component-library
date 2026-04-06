@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Homebase Design Tokens - Wayfair Theme",
+  "version": "1.0.0",
+  "source": "https://www.figma.com/design/hkVMVWSEoaomK8cwjQdXcF/-HB--%F0%9F%8E%A8-Wayfair-Theme",
+  "tokens": {
+    "semantic": {
+      "surface": {
+        "base": "#FFFFFF",
+        "inverse": "#211E22",
+        "inverseSubtle": "#F5F5F5",
+        "primarySubtle": "#F8F3FA",
+        "neutralSubtle": "#F5F5F5"
+      },
+      "background": {
+        "base": "#FFFFFF",
+        "baseTransparent": "#FFFFFF",
+        "inverseProminent": "#211E22",
+        "inverse": "#4D4A4F",
+        "inverseSubtle": "#D1D1D6",
+        "primary": "#7B189F",
+        "primarySubtle": "#E5D1EC",
+        "primaryIdle": "#7B189F",
+        "primaryHover": "#893CAA",
+        "primaryActive": "#5C1277",
+        "secondaryIdle": "#FFFFFF",
+        "secondaryHover": "#F8F3FA",
+        "secondaryActive": "#E5D1EC",
+        "tertiaryIdle": "#FFFFFF",
+        "tertiaryHover": "#F5F5F5",
+        "tertiaryActive": "#D1D1D6",
+        "neutral": "#4D4A4F",
+        "neutralSubtle": "#D1D1D6",
+        "positive": "#245728",
+        "positiveSubtle": "#B3DBB3",
+        "positiveIdle": "#245728",
+        "positiveHover": "#247139",
+        "positiveActive": "#234414",
+        "negative": "#9B1000",
+        "negativeSubtle": "#F8C4C4",
+        "negativeIdle": "#9B1000",
+        "negativeHover": "#C90000",
+        "negativeActive": "#6F2119",
+        "sale": "#990E35",
+        "saleSubtle": "#F2D0D9",
+        "saleIdle": "#990E35",
+        "saleHover": "#C4113F",
+        "saleActive": "#790B33",
+        "warning": "#BD5500",
+        "warningSubtle": "#FFC494",
+        "warningIdle": "#BD5500",
+        "warningHover": "#F06C00",
+        "warningActive": "#994500",
+        "disabled": "#93939A",
+        "disabledSubtle": "#F5F5F5",
+        "speedShipping": "#EDF7EC",
+        "premiumShipping": "#F8F3FA"
+      },
+      "label": {
+        "base": "#211E22",
+        "baseSubtle": "#4D4A4F",
+        "inverse": "#FFFFFF",
+        "primary": "#7B189F",
+        "primaryIdle": "#7B189F",
+        "primaryHover": "#893CAA",
+        "primaryActive": "#5C1277",
+        "secondaryIdle": "#4D4A4F",
+        "secondaryHover": "#893CAA",
+        "secondaryActive": "#5C1277",
+        "tertiaryIdle": "#FFFFFF",
+        "tertiaryHover": "#F8F3FA",
+        "tertiaryActive": "#E5D1EC",
+        "positive": "#245728",
+        "positiveIdle": "#245728",
+        "positiveHover": "#247139",
+        "positiveActive": "#234414",
+        "negative": "#9B1000",
+        "negativeIdle": "#9B1000",
+        "negativeHover": "#C90000",
+        "negativeActive": "#6F2119",
+        "sale": "#990E35",
+        "saleIdle": "#990E35",
+        "saleHover": "#C4113F",
+        "saleActive": "#790B33",
+        "warning": "#BD5500",
+        "warningIdle": "#BD5500",
+        "warningHover": "#F06C00",
+        "warningActive": "#994500",
+        "disabled": "#93939A",
+        "disabledSubtle": "#F5F5F5",
+        "speedShipping": "#247139",
+        "premiumShipping": "#7B189F"
+      },
+      "border": {
+        "base": "#D1D1D6",
+        "inverse": "#FFFFFF",
+        "primary": "#7B189F",
+        "primaryIdle": "#7B189F",
+        "primaryHover": "#893CAA",
+        "primaryActive": "#5C1277",
+        "secondarySubtle": "#777279",
+        "secondaryIdle": "#4D4A4F",
+        "secondaryHover": "#893CAA",
+        "secondaryActive": "#5C1277",
+        "tertiaryIdle": "#4D4A4F",
+        "tertiaryIdleSubtle": "#93939A",
+        "tertiaryHover": "#646266",
+        "tertiaryHoverSubtle": "#646266",
+        "tertiaryActive": "#363438",
+        "tertiaryActiveSubtle": "#4D4A4F",
+        "positive": "#245728",
+        "positiveIdle": "#245728",
+        "positiveHover": "#247139",
+        "positiveActive": "#234414",
+        "negative": "#9B1000",
+        "negativeIdle": "#9B1000",
+        "negativeHover": "#C90000",
+        "negativeActive": "#6F2119",
+        "warning": "#BD5500",
+        "warningIdle": "#BD5500",
+        "warningHover": "#F06C00",
+        "warningActive": "#994500",
+        "disabled": "#93939A",
+        "disabledSubtle": "#F5F5F5"
+      }
+    },
+    "primitive": {
+      "brand": {
+        "core": {
+          "primary": "#7B189F",
+          "active": "#5C1277",
+          "hover": "#893CAA"
+        },
+        "sale": {
+          "primary": "#990E35",
+          "active": "#790B33",
+          "hover": "#C4113F"
+        }
+      },
+      "universal": {
+        "white": "#FFFFFF",
+        "black": {
+          "20": "#D1D1D6",
+          "30": "#93939A",
+          "60": "#4D4A4F",
+          "80": "#211E22"
+        },
+        "green": {
+          "primary": "#245728",
+          "hover": "#247139",
+          "active": "#234414",
+          "subtle": "#B3DBB3"
+        },
+        "red": {
+          "primary": "#9B1000",
+          "hover": "#C90000",
+          "active": "#6F2119",
+          "subtle": "#F8C4C4"
+        },
+        "yellow": {},
+        "orange": {
+          "primary": "#BD5500",
+          "hover": "#F06C00",
+          "active": "#994500",
+          "subtle": "#FFC494"
+        }
+      },
+      "utilities": {
+        "focusFill": "var(--focus-fill)",
+        "focusStroke": "var(--focus-stroke)",
+        "focusIndicator": "var(--focus-indicator)",
+        "overlayScrim": "rgba(255, 255, 255, 0.03)"
+      }
+    },
+    "spacing": {
+      "500": "4px",
+      "1000": "8px",
+      "1500": "12px",
+      "2000": "16px",
+      "2500": "20px",
+      "3000": "24px",
+      "4000": "32px",
+      "5000": "40px",
+      "6000": "48px"
+    },
+    "typography": {
+      "fontFamily": {
+        "base": "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
+      "fontSize": {
+        "500": "11px",
+        "1000": "14px",
+        "2000": "16px",
+        "3000": "20px",
+        "4000": "24px",
+        "5000": "28px",
+        "6000": "32px",
+        "7000": "40px"
+      },
+      "fontWeight": {
+        "regular": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700"
+      },
+      "lineHeight": {
+        "tight": "1.2",
+        "base": "1.5",
+        "relaxed": "1.75"
+      },
+      "scale": {
+        "7000": {
+          "desktop": "40px",
+          "mobile": "40px"
+        },
+        "6000": {
+          "desktop": "32px",
+          "mobile": "32px"
+        },
+        "5000": {
+          "desktop": "28px",
+          "mobile": "28px"
+        },
+        "4000": {
+          "desktop": "24px",
+          "mobile": "24px"
+        },
+        "3000": {
+          "desktop": "20px",
+          "mobile": "20px",
+          "lineHeight": "24px",
+          "fontWeight": "700"
+        },
+        "2000": {
+          "desktop": "16px",
+          "mobile": "16px",
+          "lineHeight": "24px",
+          "fontWeight": "700"
+        },
+        "1000": {
+          "desktop": "14px",
+          "mobile": "14px",
+          "lineHeight": "24px",
+          "fontWeight": "400"
+        },
+        "500": {
+          "desktop": "11px",
+          "mobile": "11px",
+          "lineHeight": "16px",
+          "fontWeight": "400"
+        }
+      }
+    },
+    "borderRadius": {
+      "base": "4px",
+      "small": "4px",
+      "medium": "8px",
+      "large": "12px",
+      "button": "8px",
+      "round": "9999px"
+    },
+    "strokeWeight": {
+      "small": "1px",
+      "medium": "2px",
+      "large": "3px"
+    },
+    "elevation": {
+      "sky": "var(--elevation-sky)",
+      "high": "var(--elevation-high)",
+      "mid": "var(--elevation-mid)",
+      "low": "var(--elevation-low)"
+    },
+    "images": {
+      "loadingIcon": {
+        "width": "24px",
+        "height": "24px"
+      },
+      "imageUnavailable": {
+        "width": "100px",
+        "height": "100px"
+      }
+    },
+    "ios": {
+      "screen": {
+        "width": 393,
+        "height": 852,
+        "statusBarHeight": 59,
+        "tabBarHeight": 83,
+        "navBarHeight": 44,
+        "safeAreaBottom": 34
+      },
+      "minTapTarget": "44px"
+    }
+  },
+  "cssVariableMapping": {
+    "comment": "Use these CSS variable names in code. They map to the semantic token paths above.",
+    "background": {
+      "$backgroundPrimary": "Semantic/Background/Primary",
+      "$backgroundSecondary": "Semantic/Background/SecondaryIdle",
+      "$backgroundTertiary": "Semantic/Background/TertiaryIdle",
+      "$backgroundNeutralSubtle": "Semantic/Background/NeutralSubtle",
+      "$backgroundSaleSubtle": "Semantic/Background/SaleSubtle",
+      "$backgroundDisabledSubtle": "Semantic/Background/DisabledSubtle"
+    },
+    "label": {
+      "$labelBase": "Semantic/Label/Base",
+      "$labelBaseSubtle": "Semantic/Label/BaseSubtle",
+      "$labelInverse": "Semantic/Label/Inverse",
+      "$labelPrimary": "Semantic/Label/Primary",
+      "$labelSale": "Semantic/Label/Sale",
+      "$labelPositive": "Semantic/Label/Positive",
+      "$labelNegative": "Semantic/Label/Negative",
+      "$labelWarning": "Semantic/Label/Warning"
+    },
+    "border": {
+      "$borderBase": "Semantic/Border/Base",
+      "$borderPrimary": "Semantic/Border/Primary"
+    },
+    "spacing": {
+      "$500": "spacing.500",
+      "$1000": "spacing.1000",
+      "$1500": "spacing.1500",
+      "$2000": "spacing.2000",
+      "$2500": "spacing.2500",
+      "$3000": "spacing.3000",
+      "$4000": "spacing.4000",
+      "$5000": "spacing.5000",
+      "$6000": "spacing.6000"
+    }
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "coverage": {
+    "both": [
+      {
+        "contract": "Chip",
+        "library": "Chip"
+      },
+      {
+        "contract": "Flag",
+        "library": "Flag"
+      },
+      {
+        "contract": "Review Stars",
+        "library": "ReviewStars"
+      },
+      {
+        "contract": "Infobadge",
+        "library": "Infobadge"
+      },
+      {
+        "contract": "Text Heading",
+        "library": "TextHeading"
+      },
+      {
+        "contract": "Text Body",
+        "library": "TextBody"
+      },
+      {
+        "contract": "Favorite Button",
+        "library": "FavoriteButton"
+      },
+      {
+        "contract": "Numeric Stepper",
+        "library": "NumericStepper"
+      },
+      {
+        "contract": "Search Input",
+        "library": "SearchInput"
+      },
+      {
+        "contract": "Single Select",
+        "library": "SingleSelect"
+      },
+      {
+        "contract": "Multi Select",
+        "library": "MultiSelect"
+      },
+      {
+        "contract": "Selectable",
+        "library": "Selectable"
+      },
+      {
+        "contract": "Text Input",
+        "library": "TextInput"
+      },
+      {
+        "contract": "Pill",
+        "library": "Pill"
+      },
+      {
+        "contract": "Bottom Sheet",
+        "library": "BottomSheet"
+      },
+      {
+        "contract": "Full Sheet",
+        "library": "FullSheet"
+      },
+      {
+        "contract": "Banner",
+        "library": "Banner"
+      },
+      {
+        "contract": "Alert",
+        "library": "Alert"
+      },
+      {
+        "contract": "Snackbar",
+        "library": "Snackbar"
+      },
+      {
+        "contract": "Tooltip",
+        "library": "Tooltip"
+      },
+      {
+        "contract": "Action Sheet",
+        "library": "ActionSheet"
+      },
+      {
+        "contract": "Loading Component",
+        "library": "LoadingComponent"
+      },
+      {
+        "contract": "Top Navigation Icon Button",
+        "library": "TopNavigationIconButton"
+      },
+      {
+        "contract": "Top Navigation Bar",
+        "library": "TopNavigationBar"
+      },
+      {
+        "contract": "Divider",
+        "library": "Divider"
+      },
+      {
+        "contract": "Drag Indicator",
+        "library": "DragIndicator"
+      },
+      {
+        "contract": "Notification Badge",
+        "library": "NotificationBadge"
+      },
+      {
+        "contract": "Strikethrough",
+        "library": "Strikethrough"
+      },
+      {
+        "contract": "Text Action",
+        "library": "TextAction"
+      },
+      {
+        "contract": "Text Reveal",
+        "library": "TextReveal"
+      },
+      {
+        "contract": "Listing Collection Carousel",
+        "library": "ListingCollectionCarousel"
+      },
+      {
+        "contract": "Listing Collection Condensed Grid Display",
+        "library": "ListingCollectionCondensedGridDisplay"
+      },
+      {
+        "contract": "Sponsored",
+        "library": "Sponsored"
+      },
+      {
+        "contract": "Media Tray Carousel",
+        "library": "MediaTrayCarousel"
+      },
+      {
+        "contract": "Listing Title",
+        "library": "ListingTitle"
+      },
+      {
+        "contract": "Contact Info",
+        "library": "ContactInfo"
+      },
+      {
+        "contract": "Table List",
+        "library": "TableList"
+      },
+      {
+        "contract": "Vizcon",
+        "library": "Vizcon"
+      },
+      {
+        "contract": "Value Prop List",
+        "library": "ValuePropList"
+      },
+      {
+        "contract": "FAQ List",
+        "library": "FAQList"
+      },
+      {
+        "contract": "Review Card",
+        "library": "ReviewCard"
+      },
+      {
+        "contract": "Reviews Header",
+        "library": "ReviewsHeader"
+      },
+      {
+        "contract": "Listing Pricing",
+        "library": "ListingPricing"
+      }
+    ],
+    "contractOnly": [
+      "Accordion",
+      "Content Card",
+      "Tabs",
+      "Carousel",
+      "Image",
+      "Image Stepper",
+      "Bottom Navigation",
+      "Collection Heading",
+      "Responsive Image Card",
+      "Compact Image Card",
+      "Collection Carousel",
+      "Collection Grid",
+      "Collection",
+      "Collection Callout",
+      "Listing Card Vertical",
+      "Listing Card Horizontal",
+      "Listing Best Value Stamp",
+      "Listing Collection CTA",
+      "Condensed Grid Set",
+      "Listing Collection Grid",
+      "Editorial Media",
+      "Editorial Text",
+      "Editorial",
+      "Customer Photos Carousel",
+      "Testimonial",
+      "Shipping Widget",
+      "Delivery Promise Badges",
+      "Zip Code Input",
+      "Pricing Variation Sub-Components",
+      "Promotional Overlay Components",
+      "Supporting Pricing Elements",
+      "Conditional Rendering Rules",
+      "Special Promotional Offer",
+      "Financing Price Transformation Message",
+      "Listing Pricing vs. Basket Pricing",
+      "Basket Pricing",
+      "Basket Card Subtitle",
+      "Basket Card",
+      "Saved Basket Card",
+      "Order Summary",
+      "Services List"
+    ],
+    "libraryOnly": [
+      "Button",
+      "StickyFooter",
+      "ActionSheetRow",
+      "NavigationIconIOS26",
+      "TabBarButton",
+      "TabBarSearchButton",
+      "BottomNavigationIOS26",
+      "StatusBarIOS26",
+      "TopButtonIOS26",
+      "TopToolbarIOS26",
+      "ListingCollectionTopHeader",
+      "ListingCollectionInlineHeaderImage",
+      "ListingCollectionInlineFixedScrollHeader",
+      "CardRow",
+      "ListingCollectionCondensedGridCTAOverlay",
+      "ValueProp",
+      "FAQ",
+      "ProIcon",
+      "PricingPrefix",
+      "PricingSuffix",
+      "PricingVariationListingCard",
+      "PricingVariationPDP",
+      "PricingVariationPrevious",
+      "PricingVariationSecondary",
+      "PromoMessage",
+      "FlashDealPercentageOff",
+      "FlashDealEventTimerBadge",
+      "VatPricingMessage",
+      "PricingMessage",
+      "OpenBoxPrice",
+      "BrandNewPrice",
+      "PricingGroup",
+      "TableListRow",
+      "BaseVizcon",
+      "FreeShippingEyebrowBanner",
+      "InYourCartContent",
+      "InYourCart",
+      "CustomBadge",
+      "SpecialPromotionalOfferType",
+      "SpecialOffers",
+      "FinancingDivider",
+      "CreditCardIllustration",
+      "FinancingMessage",
+      "AddToCartButton",
+      "InventoryWidget"
+    ]
+  },
+  "tokens": {
+    "discrepancies": []
+  },
+  "icons": {
+    "missing": [],
+    "hardcoded": [
+      {
+        "file": "primitives.jsx",
+        "count": 3
+      },
+      {
+        "file": "cart.jsx",
+        "count": 1
+      },
+      {
+        "file": "pdp.jsx",
+        "count": 1
+      },
+      {
+        "file": "content.jsx",
+        "count": 1
+      },
+      {
+        "file": "feedback.jsx",
+        "count": 1
+      }
+    ]
+  },
+  "composition": {
+    "issues": [
+      {
+        "molecule": "CONTACT_INFO_SPEC",
+        "primitive": "Icon",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "BASE_VIZCON_SPEC",
+        "primitive": "Image",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "REVIEW_CARD_SPEC",
+        "primitive": "Carousel",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "REVIEW_CARD_SPEC",
+        "primitive": "Image",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "REVIEWS_HEADER_SPEC",
+        "primitive": "Divider (vertical pill)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FREE_SHIPPING_EYEBROW_BANNER_SPEC",
+        "primitive": "Icon (shipping)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "IN_YOUR_CART_CONTENT_SPEC",
+        "primitive": "Image",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "IN_YOUR_CART_SPEC",
+        "primitive": "ContentCard",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "CUSTOM_BADGE_SPEC",
+        "primitive": "Text Body (Caption)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "CUSTOM_BADGE_SPEC",
+        "primitive": "SVG chevron tail",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "SPECIAL_PROMOTIONAL_OFFER_TYPE_SPEC",
+        "primitive": "Multi Select (checkbox)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "SPECIAL_PROMOTIONAL_OFFER_TYPE_SPEC",
+        "primitive": "Text Body (Caption)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "SPECIAL_PROMOTIONAL_OFFER_TYPE_SPEC",
+        "primitive": "Text Action",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "SPECIAL_OFFERS_SPEC",
+        "primitive": "Text Action (Paragraph)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "SPECIAL_OFFERS_SPEC",
+        "primitive": "Chevron Down/Up icons",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_DIVIDER_SPEC",
+        "primitive": "Text Body (Caption)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_TITLE_SPEC",
+        "primitive": "Text Heading (Subsection Title)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_TITLE_SPEC",
+        "primitive": "Text Body (Bold)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "CREDIT_CARD_ILLUSTRATION_SPEC",
+        "primitive": "Custom SVG",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_MESSAGE_SPEC",
+        "primitive": "FinancingTitle",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_MESSAGE_SPEC",
+        "primitive": "Text Body (Paragraph)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_MESSAGE_SPEC",
+        "primitive": "Text Action",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "FINANCING_MESSAGE_SPEC",
+        "primitive": "Information icon",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "BANNER_SPEC",
+        "primitive": "Image (Homebase)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "ADD_TO_CART_BUTTON_SPEC",
+        "primitive": "Button (Homebase)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "ADD_TO_CART_BUTTON_SPEC",
+        "primitive": "Loading Component (Wayfair Pinwheel)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "ADD_TO_CART_BUTTON_SPEC",
+        "primitive": "Tap Target",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "INVENTORY_WIDGET_SPEC",
+        "primitive": "Infobadge (Neutral Subtle)",
+        "issue": "primitive_not_found_in_library"
+      },
+      {
+        "molecule": "INVENTORY_WIDGET_SPEC",
+        "primitive": "Text Body (Paragraph)",
+        "issue": "primitive_not_found_in_library"
+      }
+    ]
+  },
+  "summary": {
+    "totalIssues": 115
+  }
+}

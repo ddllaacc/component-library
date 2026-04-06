@@ -1,0 +1,57 @@
+Read these files:
+1. component-contract.md
+2. handoff-package/button-component-library.jsx (the Button component — this goes into the library as-is)
+3. handoff-package/homebase-icons.js (canonical icon source)
+4. All 13 clean component files in output/ (primitives-batch-1-components.jsx through primitives-batch-5-components.jsx, molecules-batch-1-components.jsx through molecules-batch-8-components.jsx)
+5. All 13 manifest files in output/
+
+Merge everything into a domain-organized library. Create these files in output/components/:
+
+1. output/components/tokens.js
+   - Unified tokens object used by all components (deduplicated from all 13 files, cross-checked against component-contract.md Part 1)
+   - Poppins font loader
+   - ALL icon path data constants (deduplicated across all files, canonical values from homebase-icons.js)
+   - Helper utilities (Star renderer, Spinner, etc.)
+
+2. output/components/primitives.jsx
+   - ALL Homebase primitives: Button (from button-component-library.jsx), Chip, Flag, ReviewStars, Infobadge, TextHeading, TextBody, FavoriteButton, Accordion, ContentCard, Tabs, Carousel, Image, ImageStepper, NumericStepper, SearchInput, Select, Selectable, TextInput, Pill, BottomSheet, FullSheet, Banner (primitive), Alert, Snackbar, Tooltip, ActionSheet, LoadingComponent, TopNavigationBar, TopNavigationIconButton, BottomNavigation, StatusBar, TopButtons, TopToolbar, Divider, DragIndicator, NotificationBadge, Strikethrough, TextAction, TextReveal
+   - Each with COMPONENT_SPEC
+
+3. output/components/listing.jsx
+   - Listing Card (vertical + horizontal) and all sub-components, Listing Pricing (full tree), Listing Collection (carousel, grid, condensed grid), Listing Collection headers and CTAs, Listing Best Value Stamp, Condensed Grid Set
+   - Each with COMPONENT_SPEC including primitives field
+
+4. output/components/cart.jsx
+   - Basket Card, Saved Basket Card, Basket Pricing (full tree), Basket Card Subtitle, Order Summary, Add to Cart Button, Inventory Widget
+   - Each with COMPONENT_SPEC including primitives field
+
+5. output/components/pdp.jsx
+   - Shipping Widget (full tree), Services List, Contact Info, Listing Title, Table List, Vizcon, Review Card, Reviews Header, Media Tray Carousel
+   - Each with COMPONENT_SPEC including primitives field
+
+6. output/components/content.jsx
+   - Collection (full tree), Collection Callout, Editorial (full tree), Customer Photos Carousel, Testimonial List, Value Prop List, FAQ List, Sponsored, Banner (core component), Free Shipping Eyebrow Banner, In Your Cart
+   - Each with COMPONENT_SPEC including primitives field
+
+7. output/components/feedback.jsx
+   - All promotional overlays, financing message, special offers, custom badges, flash deals, promo messages
+   - Each with COMPONENT_SPEC including primitives field
+
+8. output/components/index.js
+   - Re-exports everything from all files
+   - Exports a FULL_MANIFEST object mapping every component name to: file, category (primitive|molecule), domain, props list, primitive dependencies
+
+MERGE RULES:
+- If the same component appears in multiple batch files, take the more complete version
+- If two files define the same component with conflicting implementations, flag the conflict in a comment and keep both as ComponentName and ComponentNameAlt
+- Normalize all token references to use tokens from tokens.js — no file keeps its own tokens object
+- Normalize all icon data to reference constants from tokens.js — no file inlines its own icon paths
+- Button comes from button-component-library.jsx, not from any batch file
+- Every component must have a COMPONENT_SPEC
+
+Also write output/components/library-merge-report.md documenting:
+- Total component count
+- Any conflicts found and how resolved
+- Any components from the contract missing from the library
+- Any components in the library not in the contract
+- The complete dependency graph (which molecules use which primitives)
